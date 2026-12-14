@@ -119,19 +119,29 @@ async fn handle_ensure(state: &State, env: &Env) -> Result<Response> {
 }
 
 async fn apply_alert(storage: &Storage, env: &Env, last_seen_ms: u64) -> Result<()> {
-    let notification = format_alert_notification(last_seen_ms);
-    // Only latch alerted after a successful send so transient email failures keep retrying.
-    send_alert_email(env, &notification).await?;
+    // Latch alerted before awaiting external I/O (which opens the DO input gate) so
+    // concurrent /ensure calls do not double-send and an interleaved /reset is not overwritten.
+    storage.put(WATCHDOG_ALERTED_KEY, true).await?;
 
-    // A /reset can land while send awaits; do not overwrite a recovery latch.
-    let current_last_seen = storage.get::<u64>(WATCHDOG_LAST_SEEN_KEY).await?;
-    let already_alerted = storage
-        .get::<bool>(WATCHDOG_ALERTED_KEY)
-        .await?
-        .unwrap_or(false);
-    if should_latch_alert(last_seen_ms, current_last_seen, already_alerted) {
-        storage.put(WATCHDOG_ALERTED_KEY, true).await?;
+    let notification = format_alert_notification(last_seen_ms);
+    if let Err(err) = send_alert_email(env, &notification).await {
+        // Roll back the latch so transient email failures keep retrying, unless /reset landed.
+        match storage.get::<u64>(WATCHDOG_LAST_SEEN_KEY).await {
+            Ok(current_last_seen) if should_latch_alert(last_seen_ms, current_last_seen, false) => {
+                if let Err(rollback_err) = storage.put(WATCHDOG_ALERTED_KEY, false).await {
+                    console_error!(
+                        "failed to clear watchdog alerted latch after send error: {rollback_err:?}"
+                    );
+                }
+            }
+            Ok(_) => {}
+            Err(read_err) => {
+                console_error!("failed to re-read watchdog state after send error: {read_err:?}");
+            }
+        }
+        return Err(err);
     }
+
     Ok(())
 }
 
