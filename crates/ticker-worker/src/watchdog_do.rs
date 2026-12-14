@@ -7,9 +7,9 @@ use worker::{
 
 use crate::{
     format_alert_notification, format_recovery_notification, plan_watchdog_alarm,
-    plan_watchdog_ensure, plan_watchdog_reset, WatchdogNotification, WatchdogTransition,
-    WATCHDOG_ALERTED_KEY, WATCHDOG_ENSURE_PATH, WATCHDOG_LAST_SEEN_KEY, WATCHDOG_OBJECT_NAME,
-    WATCHDOG_RESET_PATH, WATCHDOG_TIMEOUT_MS,
+    plan_watchdog_ensure, plan_watchdog_reset, should_latch_alert, WatchdogNotification,
+    WatchdogTransition, WATCHDOG_ALERTED_KEY, WATCHDOG_ARMED_AT_KEY, WATCHDOG_ENSURE_PATH,
+    WATCHDOG_LAST_SEEN_KEY, WATCHDOG_OBJECT_NAME, WATCHDOG_RESET_PATH, WATCHDOG_TIMEOUT_MS,
 };
 
 const ALERT_FROM: &str = "thameslink-ticker@mzworthington.co.uk";
@@ -70,6 +70,7 @@ async fn handle_reset(state: &State, env: &Env) -> Result<Response> {
     {
         storage.put(WATCHDOG_LAST_SEEN_KEY, now_ms).await?;
         storage.put(WATCHDOG_ALERTED_KEY, false).await?;
+        storage.delete(WATCHDOG_ARMED_AT_KEY).await?;
         set_alarm_in(&storage, now_ms, next_alarm_ms).await?;
 
         if recovered {
@@ -89,10 +90,23 @@ async fn handle_ensure(state: &State, env: &Env) -> Result<Response> {
         .await?
         .unwrap_or(false);
     let last_seen_ms = storage.get::<u64>(WATCHDOG_LAST_SEEN_KEY).await?;
+    let armed_at_ms = storage.get::<u64>(WATCHDOG_ARMED_AT_KEY).await?;
     let alarm_pending = storage.get_alarm().await?.is_some();
 
-    match plan_watchdog_ensure(now_ms, last_seen_ms, already_alerted, alarm_pending) {
-        WatchdogTransition::Arm { next_alarm_ms } => {
+    match plan_watchdog_ensure(
+        now_ms,
+        last_seen_ms,
+        already_alerted,
+        alarm_pending,
+        armed_at_ms,
+    ) {
+        WatchdogTransition::Arm {
+            next_alarm_ms,
+            record_armed_at,
+        } => {
+            if record_armed_at {
+                storage.put(WATCHDOG_ARMED_AT_KEY, now_ms).await?;
+            }
             set_alarm_in(&storage, now_ms, next_alarm_ms).await?;
         }
         WatchdogTransition::Alert { last_seen_ms } => {
@@ -108,7 +122,16 @@ async fn apply_alert(storage: &Storage, env: &Env, last_seen_ms: u64) -> Result<
     let notification = format_alert_notification(last_seen_ms);
     // Only latch alerted after a successful send so transient email failures keep retrying.
     send_alert_email(env, &notification).await?;
-    storage.put(WATCHDOG_ALERTED_KEY, true).await?;
+
+    // A /reset can land while send awaits; do not overwrite a recovery latch.
+    let current_last_seen = storage.get::<u64>(WATCHDOG_LAST_SEEN_KEY).await?;
+    let already_alerted = storage
+        .get::<bool>(WATCHDOG_ALERTED_KEY)
+        .await?
+        .unwrap_or(false);
+    if should_latch_alert(last_seen_ms, current_last_seen, already_alerted) {
+        storage.put(WATCHDOG_ALERTED_KEY, true).await?;
+    }
     Ok(())
 }
 

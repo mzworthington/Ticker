@@ -30,9 +30,9 @@ pub use rdm::{
 pub use ticker_protocol::TickerPayload;
 pub use watchdog::{
     format_alert_notification, format_recovery_notification, plan_watchdog_alarm,
-    plan_watchdog_ensure, plan_watchdog_reset, WatchdogNotification, WatchdogTransition,
-    WATCHDOG_ALERTED_KEY, WATCHDOG_ENSURE_PATH, WATCHDOG_LAST_SEEN_KEY, WATCHDOG_OBJECT_NAME,
-    WATCHDOG_RESET_PATH, WATCHDOG_TIMEOUT_MS,
+    plan_watchdog_ensure, plan_watchdog_reset, should_latch_alert, WatchdogNotification,
+    WatchdogTransition, WATCHDOG_ALERTED_KEY, WATCHDOG_ARMED_AT_KEY, WATCHDOG_ENSURE_PATH,
+    WATCHDOG_LAST_SEEN_KEY, WATCHDOG_OBJECT_NAME, WATCHDOG_RESET_PATH, WATCHDOG_TIMEOUT_MS,
 };
 
 #[cfg(target_arch = "wasm32")]

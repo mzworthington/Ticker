@@ -7,6 +7,8 @@ pub const WATCHDOG_RESET_PATH: &str = "/reset";
 pub const WATCHDOG_ENSURE_PATH: &str = "/ensure";
 pub const WATCHDOG_ALERTED_KEY: &str = "alerted";
 pub const WATCHDOG_LAST_SEEN_KEY: &str = "last_seen_ms";
+/// Wall clock when the deadman was first armed without a Pico poll.
+pub const WATCHDOG_ARMED_AT_KEY: &str = "armed_at_ms";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WatchdogTransition {
@@ -17,6 +19,8 @@ pub enum WatchdogTransition {
     /// Arm the deadman without claiming a Pico poll (cron / cold start).
     Arm {
         next_alarm_ms: u64,
+        /// Persist `armed_at` when first arming a never-seen device.
+        record_armed_at: bool,
     },
     Alert {
         last_seen_ms: u64,
@@ -67,22 +71,33 @@ pub const fn plan_watchdog_alarm(
 
 /// Cron / ensure path: alert if already overdue, otherwise arm an alarm when none is pending.
 ///
-/// Without this, a never-polling (powered-off) Pico never hits `/reset`, so no DO alarm is
-/// scheduled and the deadman stays silent forever.
+/// `armed_at_ms` is the first ensure/arm time for a never-seen Pico. After a failed alarm send
+/// exhausts retries, the next cron uses it to alert immediately instead of restarting the timeout.
 #[must_use]
 pub const fn plan_watchdog_ensure(
     now_ms: u64,
     last_seen_ms: Option<u64>,
     already_alerted: bool,
     alarm_pending: bool,
+    armed_at_ms: Option<u64>,
 ) -> WatchdogTransition {
     if already_alerted {
         return WatchdogTransition::Noop;
     }
 
-    if let Some(last) = last_seen_ms {
-        if now_ms.saturating_sub(last) >= WATCHDOG_TIMEOUT_MS {
-            return WatchdogTransition::Alert { last_seen_ms: last };
+    let baseline = match last_seen_ms {
+        Some(last) => Some(last),
+        None => armed_at_ms,
+    };
+
+    if let Some(base) = baseline {
+        if now_ms.saturating_sub(base) >= WATCHDOG_TIMEOUT_MS {
+            return WatchdogTransition::Alert {
+                last_seen_ms: match last_seen_ms {
+                    Some(last) => last,
+                    None => 0,
+                },
+            };
         }
     }
 
@@ -90,9 +105,9 @@ pub const fn plan_watchdog_ensure(
         return WatchdogTransition::Noop;
     }
 
-    let next_alarm_ms = match last_seen_ms {
-        Some(last) => {
-            let due = last.saturating_add(WATCHDOG_TIMEOUT_MS);
+    let next_alarm_ms = match baseline {
+        Some(base) => {
+            let due = base.saturating_add(WATCHDOG_TIMEOUT_MS);
             if due > now_ms {
                 due
             } else {
@@ -102,7 +117,28 @@ pub const fn plan_watchdog_ensure(
         None => now_ms.saturating_add(WATCHDOG_TIMEOUT_MS),
     };
 
-    WatchdogTransition::Arm { next_alarm_ms }
+    WatchdogTransition::Arm {
+        next_alarm_ms,
+        record_armed_at: last_seen_ms.is_none() && armed_at_ms.is_none(),
+    }
+}
+
+/// After an alert email send, only latch `alerted` if recovery did not land during the await.
+#[must_use]
+pub const fn should_latch_alert(
+    expected_last_seen_ms: u64,
+    current_last_seen_ms: Option<u64>,
+    already_alerted: bool,
+) -> bool {
+    if already_alerted {
+        return false;
+    }
+
+    match (expected_last_seen_ms, current_last_seen_ms) {
+        (0, None) => true,
+        (expected, Some(current)) => current == expected,
+        (_, None) => false,
+    }
 }
 
 #[must_use]
