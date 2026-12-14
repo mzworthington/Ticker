@@ -5,6 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 
 import { resolveSecret } from "./envResolve";
 import { resolveWorkerArtifacts } from "./workerArtifacts";
+import { workerScriptMigrations } from "./workerMigrations";
 import { zoneLookupArgs } from "./zoneLookup";
 
 const config = new pulumi.Config();
@@ -62,10 +63,8 @@ const workerScript = new cloudflare.WorkersScript("thameslink-ticker-worker", {
       destinationAddress: alertEmail,
     },
   ],
-  migrations: {
-    newTag: "v1",
-    newSqliteClasses: ["PicoWatchdog"],
-  },
+  // Prod already has migration tag v1. Repeating that step fails the upload.
+  migrations: workerScriptMigrations("v1"),
 });
 
 const workerDomain = new cloudflare.WorkersCustomDomain("thameslink-ticker-domain", {

@@ -1,0 +1,6 @@
+{
+  "disabled": false,
+  "lastTestOutcome": "fail",
+  "lastTestCommand": "node --import tsx --test workerMigrations.test.ts && pnpm exec tsc --noEmit",
+  "lastTestAt": "2026-12-14T23:23:56.563Z"
+}
