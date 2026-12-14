@@ -76,5 +76,16 @@ const workerDomain = new cloudflare.WorkersCustomDomain("thameslink-ticker-domai
   service: workerScript.scriptName,
 });
 
+// Cron ensures the Pico watchdog arms even when the device never polls after deploy.
+new cloudflare.WorkersCronTrigger(
+  "thameslink-ticker-watchdog-cron",
+  {
+    accountId,
+    scriptName: workerScript.scriptName,
+    schedules: [{ cron: "* * * * *" }],
+  },
+  { dependsOn: [workerScript] },
+);
+
 export const endpointUrl = pulumi.interpolate`https://${workerDomain.hostname}`;
 export const workerScriptName = workerScript.scriptName;

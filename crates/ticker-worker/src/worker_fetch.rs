@@ -3,16 +3,18 @@
 use serde::Serialize;
 use worker::{
     console_error, event, AnalyticsEngineDataPointBuilder, AnalyticsEngineDataset, Context, Env,
-    Fetch, Headers, Method, Request, RequestInit, Response, Result,
+    Fetch, Headers, Method, Request, RequestInit, Response, Result, ScheduleContext,
+    ScheduledEvent,
 };
 
 use crate::{
     aggregate_ticker_payload, analytics_sample_from_payload, analytics_sample_unauthorized,
     emit_analytics_sample, match_docs_route, meteo_forecast_from_result, open_meteo_forecast_url,
     plan_edge_get_async, rdm_departure_board_url, services_and_departures_from_rdm_result,
-    watchdog_do::reset_watchdog_from_env, AnalyticsSample, AnalyticsSink, AnalyticsWriteError,
-    EdgePlan, MeteoError, RdmError, OPEN_METEO_USER_AGENT, RDM_API_KEY_HEADER,
-    RDM_DEFAULT_NUM_ROWS, RDM_DESTINATION_CRS, RDM_MAX_DEPARTURES, RDM_ORIGIN_CRS, RDM_USER_AGENT,
+    watchdog_do::{ensure_watchdog_from_env, reset_watchdog_from_env},
+    AnalyticsSample, AnalyticsSink, AnalyticsWriteError, EdgePlan, MeteoError, RdmError,
+    OPEN_METEO_USER_AGENT, RDM_API_KEY_HEADER, RDM_DEFAULT_NUM_ROWS, RDM_DESTINATION_CRS,
+    RDM_MAX_DEPARTURES, RDM_ORIGIN_CRS, RDM_USER_AGENT,
 };
 use ticker_protocol::TickerPayload;
 
@@ -74,6 +76,12 @@ pub async fn fetch(req: Request, env: Env, ctx: Context) -> Result<Response> {
             json_cached(&payload, cache_max_age)
         }
     }
+}
+
+#[event(scheduled)]
+pub async fn scheduled(_event: ScheduledEvent, env: Env, _ctx: ScheduleContext) {
+    // Arms the deadman when the Pico never polls (e.g. powered off after deploy).
+    ensure_watchdog_from_env(&env).await;
 }
 
 fn emit_from_env(env: &Env, sample: &AnalyticsSample) {
