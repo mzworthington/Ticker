@@ -2,13 +2,14 @@
 
 use worker::{
     console_error, durable_object, Date, DurableObject, EmailMessage, Env, Request, Response,
-    Result, State,
+    Result, State, Storage,
 };
 
 use crate::{
     format_alert_notification, format_recovery_notification, plan_watchdog_alarm,
-    plan_watchdog_reset, WatchdogNotification, WatchdogTransition, WATCHDOG_ALERTED_KEY,
-    WATCHDOG_LAST_SEEN_KEY, WATCHDOG_OBJECT_NAME, WATCHDOG_RESET_PATH, WATCHDOG_TIMEOUT_MS,
+    plan_watchdog_ensure, plan_watchdog_reset, WatchdogNotification, WatchdogTransition,
+    WATCHDOG_ALERTED_KEY, WATCHDOG_ENSURE_PATH, WATCHDOG_LAST_SEEN_KEY, WATCHDOG_OBJECT_NAME,
+    WATCHDOG_RESET_PATH, WATCHDOG_TIMEOUT_MS,
 };
 
 const ALERT_FROM: &str = "thameslink-ticker@mzworthington.co.uk";
@@ -26,34 +27,13 @@ impl DurableObject for PicoWatchdog {
         Self { state, env }
     }
 
-    async fn fetch(&self, _req: Request) -> Result<Response> {
-        let now_ms = Date::now().as_millis();
-        let storage = self.state.storage();
-        let already_alerted = storage
-            .get::<bool>(WATCHDOG_ALERTED_KEY)
-            .await?
-            .unwrap_or(false);
-
-        if let WatchdogTransition::Reset {
-            next_alarm_ms,
-            recovered,
-        } = plan_watchdog_reset(now_ms, already_alerted)
-        {
-            storage.put(WATCHDOG_LAST_SEEN_KEY, now_ms).await?;
-            storage.put(WATCHDOG_ALERTED_KEY, false).await?;
-            storage
-                .set_alarm(std::time::Duration::from_millis(
-                    next_alarm_ms.saturating_sub(now_ms).max(1),
-                ))
-                .await?;
-
-            if recovered {
-                let notification = format_recovery_notification(now_ms);
-                send_alert_email(&self.env, &notification).await;
-            }
+    async fn fetch(&self, req: Request) -> Result<Response> {
+        let path = req.path();
+        match path.as_str() {
+            WATCHDOG_RESET_PATH => handle_reset(&self.state, &self.env).await,
+            WATCHDOG_ENSURE_PATH => handle_ensure(&self.state, &self.env).await,
+            _ => Response::error("not found", 404),
         }
-
-        Response::ok("ok")
     }
 
     async fn alarm(&self) -> Result<Response> {
@@ -68,16 +48,87 @@ impl DurableObject for PicoWatchdog {
         if let WatchdogTransition::Alert { last_seen_ms } =
             plan_watchdog_alarm(now_ms, last_seen_ms, already_alerted)
         {
-            storage.put(WATCHDOG_ALERTED_KEY, true).await?;
-            let notification = format_alert_notification(last_seen_ms);
-            send_alert_email(&self.env, &notification).await;
+            apply_alert(&storage, &self.env, last_seen_ms).await?;
         }
 
         Response::ok("alarm handled")
     }
 }
 
+async fn handle_reset(state: &State, env: &Env) -> Result<Response> {
+    let now_ms = Date::now().as_millis();
+    let storage = state.storage();
+    let already_alerted = storage
+        .get::<bool>(WATCHDOG_ALERTED_KEY)
+        .await?
+        .unwrap_or(false);
+
+    if let WatchdogTransition::Reset {
+        next_alarm_ms,
+        recovered,
+    } = plan_watchdog_reset(now_ms, already_alerted)
+    {
+        storage.put(WATCHDOG_LAST_SEEN_KEY, now_ms).await?;
+        storage.put(WATCHDOG_ALERTED_KEY, false).await?;
+        set_alarm_in(&storage, now_ms, next_alarm_ms).await?;
+
+        if recovered {
+            let notification = format_recovery_notification(now_ms);
+            send_alert_email(env, &notification).await?;
+        }
+    }
+
+    Response::ok("ok")
+}
+
+async fn handle_ensure(state: &State, env: &Env) -> Result<Response> {
+    let now_ms = Date::now().as_millis();
+    let storage = state.storage();
+    let already_alerted = storage
+        .get::<bool>(WATCHDOG_ALERTED_KEY)
+        .await?
+        .unwrap_or(false);
+    let last_seen_ms = storage.get::<u64>(WATCHDOG_LAST_SEEN_KEY).await?;
+    let alarm_pending = storage.get_alarm().await?.is_some();
+
+    match plan_watchdog_ensure(now_ms, last_seen_ms, already_alerted, alarm_pending) {
+        WatchdogTransition::Arm { next_alarm_ms } => {
+            set_alarm_in(&storage, now_ms, next_alarm_ms).await?;
+        }
+        WatchdogTransition::Alert { last_seen_ms } => {
+            apply_alert(&storage, env, last_seen_ms).await?;
+        }
+        WatchdogTransition::Reset { .. } | WatchdogTransition::Noop => {}
+    }
+
+    Response::ok("ensure ok")
+}
+
+async fn apply_alert(storage: &Storage, env: &Env, last_seen_ms: u64) -> Result<()> {
+    let notification = format_alert_notification(last_seen_ms);
+    // Only latch alerted after a successful send so transient email failures keep retrying.
+    send_alert_email(env, &notification).await?;
+    storage.put(WATCHDOG_ALERTED_KEY, true).await?;
+    Ok(())
+}
+
+async fn set_alarm_in(storage: &Storage, now_ms: u64, next_alarm_ms: u64) -> Result<()> {
+    storage
+        .set_alarm(std::time::Duration::from_millis(
+            next_alarm_ms.saturating_sub(now_ms).max(1),
+        ))
+        .await
+}
+
 pub async fn reset_watchdog_from_env(env: &Env) {
+    stub_fetch(env, WATCHDOG_RESET_PATH).await;
+}
+
+pub async fn ensure_watchdog_from_env(env: &Env) {
+    stub_fetch(env, WATCHDOG_ENSURE_PATH).await;
+}
+
+async fn stub_fetch(env: &Env, path: &str) {
     let Ok(namespace) = env.durable_object("WATCHDOG") else {
         return;
     };
@@ -85,20 +136,20 @@ pub async fn reset_watchdog_from_env(env: &Env) {
         console_error!("watchdog DO lookup failed for {WATCHDOG_OBJECT_NAME}");
         return;
     };
-    let url = format!("https://watchdog.internal{WATCHDOG_RESET_PATH}");
+    let url = format!("https://watchdog.internal{path}");
     if let Err(err) = stub.fetch_with_str(&url).await {
-        console_error!("watchdog reset failed: {err:?}");
+        console_error!("watchdog {path} failed: {err:?}");
     }
 }
 
-async fn send_alert_email(env: &Env, notification: &WatchdogNotification) {
-    let Ok(email) = env.send_email("ALERT_EMAIL") else {
+async fn send_alert_email(env: &Env, notification: &WatchdogNotification) -> Result<()> {
+    let email = env.send_email("ALERT_EMAIL").map_err(|err| {
         console_error!(
-            "ALERT_EMAIL binding not configured; watchdog event={}",
+            "ALERT_EMAIL binding not configured; watchdog event={}: {err:?}",
             notification.event
         );
-        return;
-    };
+        err
+    })?;
 
     let subject = format!("[thameslink-ticker] Pico {}", notification.event);
     let body = format!(
@@ -113,14 +164,15 @@ async fn send_alert_email(env: &Env, notification: &WatchdogNotification) {
         "From: {ALERT_FROM}\r\nTo: {ALERT_TO}\r\nSubject: {subject}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n{body}"
     );
 
-    let Ok(message) = EmailMessage::new(ALERT_FROM, ALERT_TO, &raw) else {
-        console_error!("failed to construct watchdog EmailMessage");
-        return;
-    };
-    if let Err(err) = email.send(&message).await {
+    let message = EmailMessage::new(ALERT_FROM, ALERT_TO, &raw).map_err(|err| {
+        console_error!("failed to construct watchdog EmailMessage: {err:?}");
+        err
+    })?;
+    email.send(&message).await.map(|_| ()).map_err(|err| {
         console_error!(
             "watchdog email send failed (event={}): {err:?}",
             notification.event
         );
-    }
+        worker::Error::from(err)
+    })
 }

@@ -34,3 +34,7 @@ new_sqlite_classes = ["PicoWatchdog"]
 [[send_email]]
 name = "ALERT_EMAIL"
 destination_address = "matt@siliconpanda.com"
+
+# Arms the Pico deadman when no successful poll has ever reset it (powered-off device).
+[triggers]
+crons = ["* * * * *"]
