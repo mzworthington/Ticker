@@ -1,6 +1,6 @@
 # System architecture
 
-Hexagonal Rust workspace: pure protocol types, a Cloudflare Worker edge, and a Pico 2 W doorway fixture. Secrets stay in Bitwarden; the published language at the edge is OpenAPI.
+Hexagonal Rust workspace: pure protocol types, a Cloudflare Worker edge, and a doorway fixture on either a Pico 2 W or an ELEGOO ESP32-WROOM-32. Secrets stay in Bitwarden; the published language at the edge is OpenAPI. The two boards do not share a binary; move the HUB75 ribbon to the one you flashed.
 
 ## C4 context
 

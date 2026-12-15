@@ -54,16 +54,40 @@ jobs:
       - name: Check Pico firmware target
         run: cargo check -p ticker-pico --target thumbv8m.main-none-eabihf
 
+  verify-esp:
+    name: Check ESP32 firmware
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Xtensa toolchain
+        uses: esp-rs/xtensa-toolchain@v1.7.0
+        with:
+          default: true
+          buildtargets: esp32
+          version: "1.100.1"
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check ticker-esp
+        run: cargo check -p ticker-esp --config crates/ticker-esp/.cargo/config-esp32.toml --release
+
   merge-gate:
     name: Merge gate
     runs-on: ubuntu-latest
-    needs: [verify]
+    needs: [verify, verify-esp]
     if: always()
     steps:
       - name: Require verify success
         run: |
           if [ "${{ needs.verify.result }}" != "success" ]; then
             echo "verify failed: ${{ needs.verify.result }}"
+            exit 1
+          fi
+          if [ "${{ needs.verify-esp.result }}" != "success" ]; then
+            echo "verify-esp failed: ${{ needs.verify-esp.result }}"
             exit 1
           fi
 

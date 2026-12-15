@@ -14,6 +14,7 @@ Optional after the core install:
 | --- | --- |
 | Flash Pico 2 W over USB | `picotool` or `probe-rs` (or copy `.uf2` to `RP2350` in BOOTSEL mode) |
 | Re-add RP2350 target manually | `mise run install-pico-target` |
+| Flash the ELEGOO ESP32 | `espup install --targets esp32`, then `source "$HOME/export-esp.sh"` and `espflash` ([install guide](./install-esp.md)) |
 
 ## Steps
 

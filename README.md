@@ -27,6 +27,7 @@ Wire contract (source of truth): [`docs/openapi/ticker-api.yaml`](./docs/openapi
 | `ticker-protocol` | `#![no_std]` payload types and pure evaluators |
 | `ticker-worker` | Cloudflare Worker (Wasm) edge aggregator |
 | `ticker-pico` | Pico 2 W firmware (embassy) |
+| `ticker-esp` | ELEGOO ESP32-WROOM-32 firmware (esp-hal) |
 
 Toolchain: `mise install` (see [`docs/how-to/local-setup.md`](./docs/how-to/local-setup.md)).
 

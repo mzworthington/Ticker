@@ -35,6 +35,22 @@ run = [
   "cargo check -p ticker-pico --target thumbv8m.main-none-eabihf",
 ]
 
+[tasks.check-esp]
+description = "Typecheck ticker-esp for the ELEGOO ESP32-WROOM-32 (requires espup on PATH)"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+if [ -f "$HOME/export-esp.sh" ]; then
+  # shellcheck disable=SC1091
+  source "$HOME/export-esp.sh"
+fi
+if ! command -v xtensa-esp32-elf-gcc >/dev/null 2>&1; then
+  echo "xtensa-esp32-elf-gcc is missing. Run espup install --targets esp32, then source ~/export-esp.sh" >&2
+  exit 1
+fi
+cargo check -p ticker-esp --config crates/ticker-esp/.cargo/config-esp32.toml --release
+"""
+
 [tasks.worker-build]
 description = "Build ticker-worker Wasm artefacts under crates/ticker-worker/build/"
 run = "cd crates/ticker-worker && worker-build --release"

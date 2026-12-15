@@ -4,6 +4,7 @@ members = [
     "crates/ticker-protocol",
     "crates/ticker-worker",
     "crates/ticker-pico",
+    "crates/ticker-esp",
 ]
 
 [workspace.package]
@@ -36,3 +37,6 @@ print_stdout = "deny"
 module_name_repetitions = "allow"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
+
+[profile.dev.package.xtensa-lx-rt]
+opt-level = "z"
