@@ -10,11 +10,11 @@ Once per machine:
 
 ```bash
 cargo install espup espflash
-espup install --targets esp32
+espup install --targets esp32 --toolchain-version 1.100.0.0
 source "$HOME/export-esp.sh"
 ```
 
-Open a new shell with that `source` line before any `ticker-esp` build. The Xtensa linker is not in the host `mise` Rust toolchain.
+That Xtensa release is [v1.100.0.0](https://github.com/esp-rs/rust-build/releases/tag/v1.100.0.0). Host `mise` Rust is 1.100.1, which espup does not publish. Open a new shell with the `source` line before any `ticker-esp` build. The Xtensa linker is not in the host `mise` Rust toolchain.
 
 ## Flash
 

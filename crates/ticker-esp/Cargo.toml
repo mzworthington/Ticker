@@ -50,6 +50,9 @@ esp-bootloader-esp-idf = { version = "0.7", features = ["esp32"] }
 esp-hal = { version = "1.3", features = ["esp32", "unstable", "log-04"] }
 esp-hub75 = { version = "0.19", default-features = false, features = ["esp32", "log", "iram", "skip-black-pixels", "esp-hal-unstable"] }
 esp-log = { version = "0.1", features = ["esp32", "log-04"] }
+esp-println = { version = "0.19", features = ["esp32", "auto"] }
+# embedded-tls 0.18 uses der::asn1::SequenceOf, which der 0.8 gates on this feature.
+der = { version = "0.8.3", default-features = false, features = ["heapless"] }
 esp-radio = { version = "1.0.0-rc.0", features = ["esp32", "wifi", "unstable", "log-04"] }
 esp-rtos = { version = "0.5", features = ["esp32", "embassy", "esp-radio", "log-04"] }
 log = "0.4"

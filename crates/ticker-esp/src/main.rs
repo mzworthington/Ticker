@@ -19,6 +19,7 @@ mod firmware {
     extern crate alloc;
 
     use alloc::vec;
+    use esp_backtrace as _;
 
     use embassy_executor::Spawner;
     use embassy_net::dns::DnsSocket;
@@ -116,12 +117,7 @@ mod firmware {
     }
 
     fn show(
-        hub75: &Hub75<
-            PanelBuffer,
-            Hub75Pins16<'_>,
-            esp_hal::peripherals::I2S0<'_>,
-            esp_hal::peripherals::DMA_I2S0<'_>,
-        >,
+        hub75: &Hub75<esp_hal::Blocking, PanelBuffer>,
         fb: &'static mut PanelBuffer,
         state: &DisplayState,
     ) -> &'static mut PanelBuffer {
@@ -168,7 +164,7 @@ mod firmware {
     }
 
     #[embassy_executor::task]
-    async fn net_task(mut runner: Runner<'static, Interface<'static>>) {
+    async fn net_task(mut runner: Runner<'static, Interface>) {
         runner.run().await;
     }
 
@@ -221,7 +217,7 @@ mod firmware {
         esp_log::init_uart!(peripherals);
         log::info!("ticker-esp booting (ELEGOO ESP32-WROOM-32)");
 
-        esp_alloc::heap_allocator!(#[ram(reclaimed)] size: esp_bootloader_esp_idf::RECLAIMED_MEMORY_SIZE);
+        esp_alloc::heap_allocator!(#[esp_hal::ram(reclaimed)] size: esp_bootloader_esp_idf::RECLAIMED_MEMORY_SIZE);
         esp_alloc::heap_allocator!(size: 64 * 1024);
 
         let timg0 = TimerGroup::new(peripherals.TIMG0);
@@ -260,7 +256,7 @@ mod firmware {
                 park().await;
             }
         };
-        let mut button = Input::new(
+        let button = Input::new(
             peripherals.GPIO4,
             InputConfig::default().with_pull(Pull::Up),
         );
@@ -313,26 +309,16 @@ mod firmware {
             seed,
         );
         match connection(controller) {
-            Ok(token) => {
-                if spawner.spawn(token).is_err() {
-                    log::error!("failed to spawn wifi connection");
-                    park().await;
-                }
-            }
-            Err(()) => {
-                log::error!("failed to build wifi connection task");
+            Ok(token) => spawner.spawn(token),
+            Err(err) => {
+                log::error!("failed to spawn wifi connection: {err:?}");
                 park().await;
             }
         }
         match net_task(runner) {
-            Ok(token) => {
-                if spawner.spawn(token).is_err() {
-                    log::error!("failed to spawn network stack");
-                    park().await;
-                }
-            }
-            Err(()) => {
-                log::error!("failed to build network task");
+            Ok(token) => spawner.spawn(token),
+            Err(err) => {
+                log::error!("failed to spawn network stack: {err:?}");
                 park().await;
             }
         }

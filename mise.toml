@@ -44,11 +44,11 @@ if [ -f "$HOME/export-esp.sh" ]; then
   # shellcheck disable=SC1091
   source "$HOME/export-esp.sh"
 fi
-if ! command -v xtensa-esp32-elf-gcc >/dev/null 2>&1; then
-  echo "xtensa-esp32-elf-gcc is missing. Run espup install --targets esp32, then source ~/export-esp.sh" >&2
+if ! command -v xtensa-esp32-elf-gcc >/dev/null 2>&1 || ! rustup toolchain list | grep -q '^esp'; then
+  echo "Xtensa toolchain is missing. Run: espup install --targets esp32 --toolchain-version 1.100.0.0 && source ~/export-esp.sh" >&2
   exit 1
 fi
-cargo check -p ticker-esp --config crates/ticker-esp/.cargo/config-esp32.toml --release
+cargo +esp check -p ticker-esp --config crates/ticker-esp/.cargo/config-esp32.toml --release
 """
 
 [tasks.worker-build]
