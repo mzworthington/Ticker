@@ -1,5 +1,6 @@
 <p align="left">
-  <img src="./docs/assets/logo.svg" alt="ticker logo" width="64" height="64" />
+  <img src="./docs/assets/logo.svg" alt="Thameslink Ticker logo" width="64" height="64" />
+  <img src="./docs/assets/sky-logo.svg" alt="Sky Ticker logo" width="64" height="64" />
 </p>
 
 # ticker
@@ -7,18 +8,48 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/mzworthington/ticker/ci.yml?branch=main&style=for-the-badge&logo=github-actions&label=CI)](https://github.com/mzworthington/ticker/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/mzworthington/ticker/codeql.yml?branch=main&style=for-the-badge&logo=github&label=CodeQL)](https://github.com/mzworthington/ticker/actions/workflows/codeql.yml)
 
-One workspace, two household matrix fixtures. **Thameslink Ticker** stays dark when the Haywards Heath commute is fine. **Sky Ticker** stays dark when the sky over the house is empty.
+Two household 64×32 LED matrices live in this workspace. Each one stays dark until it has something worth a glance. A Pico 2 W or an ELEGOO ESP32 drives the panel. A Rust Cloudflare Worker holds the live data.
+
+## Thameslink Ticker
+
+The doorway panel for the Haywards Heath to London Bridge commute. On weekday mornings it stays black when Thameslink is fine and the weather is ordinary. It lights for a delay, a cancellation, rain or frost.
+
+![Thameslink Ticker mockups: quiet dark glass, weather only, minor delay and disrupted with frost](./docs/assets/matrix-mockups.svg)
+
+- Quiet: every pixel stays off
+- Weather only: rain or frost cue, no train exception
+- Minor delay: 1 px amber border, delay lines, next healthy Thameslink
+- Disrupted: 2 px crimson border for a cancellation or a delay of 15 minutes or more
+
+The Worker reads Rail Data Marketplace departures and Open-Meteo. The fixture polls `https://thameslink-ticker.mzworthington.co.uk`. Display rules: [Dark means good](./docs/explanation/dark-means-good.md).
+
+## Sky Ticker
+
+The nearby-aircraft glance. When the sky over the house is empty the panel stays black. When airborne aircraft are inside the nearby radius it cycles the nearest three, four seconds each, and paints airline, type, route, London direction and range.
+
+![Sky Ticker mockups: empty sky, inbound, outbound, overflight, unknown logo, NO DATA, ALL CLEAR and AUTH/NET](./docs/assets/sky-matrix-mockups.svg)
+
+- Empty sky: dark glass
+- Sighting: 16×16 airline mark, type, `TO LGW IN` style route, amber `IN LON` / `OUT LON` / `OVER`, range such as `4.2NM`
+- Feed down: crimson `NO DATA`
+- Button: amber `ALL CLEAR` after a good poll, crimson `AUTH/NET` otherwise
+
+Default home is Haywards Heath. Nearby radius is 10 NM. London airports are LHR, LGW, STN, LTN, LCY and SEN. The Worker fuses adsb.fi, adsb.lol fallback and adsbdb routes. The fixture polls `https://sky-ticker.mzworthington.co.uk`. Display rules: [Nearby planes light the glass](./docs/sky/explanation/display.md).
+
+## Hardware
+
+Both products use the same 64×32 HUB75 wiring. Keep Thameslink and Sky on separate boards so the doorway fixture stays live. Pico pin map: [Wire the 64×32 matrix](./docs/how-to/wire-matrix.md). ESP32 pin map: [Wire the ELEGOO ESP32](./docs/how-to/wire-esp32.md).
 
 ## Docs
 
 Start at [`docs/README.md`](./docs/README.md):
 
-- Tutorial: verify fmt, Clippy, and tests
-- How-to: [local setup](./docs/how-to/local-setup.md), hydrate secrets with `bws`, deploy the edge Worker
-- Reference: edge API and environment names
-- Explanation: C4 architecture, poll sequence, dark-means-good flow
+- Tutorial: verify fmt, Clippy and tests
+- How-to: [local setup](./docs/how-to/local-setup.md), hydrate secrets with `bws`, flash Pico or ESP32, deploy either Worker
+- Reference: edge APIs and environment names
+- Explanation: C4 architecture, poll sequence, display mockups
 
-Thameslink wire contract: [`docs/openapi/ticker-api.yaml`](./docs/openapi/ticker-api.yaml). Product bets: [`PLAN.md`](./PLAN.md) and [`SKY-PLAN.md`](./SKY-PLAN.md). Live edges stay `thameslink-ticker.mzworthington.co.uk` and `sky-ticker.mzworthington.co.uk`.
+Thameslink wire contract: [`docs/openapi/ticker-api.yaml`](./docs/openapi/ticker-api.yaml). Sky wire contract: [`docs/sky/openapi/sky-api.yaml`](./docs/sky/openapi/sky-api.yaml). Product bets: [`PLAN.md`](./PLAN.md) and [`SKY-PLAN.md`](./SKY-PLAN.md).
 
 ## Workspace
 

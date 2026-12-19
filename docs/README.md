@@ -23,4 +23,4 @@ Contract-first rule: change the OpenAPI document first when the payload shape ch
 
 ## Sky Ticker
 
-Nearby planes over the house: [`sky/README.md`](./sky/README.md). Display mockups: [`sky/explanation/display.md`](./sky/explanation/display.md). Spec: [`spec/sky-ticker.md`](./spec/sky-ticker.md). Plan: [`../SKY-PLAN.md`](../SKY-PLAN.md). Sky firmware installs: [ESP32](./sky/how-to/install-esp.md) and [Pico 2 W](./sky/how-to/install-pico.md).
+Nearby planes over the house: [`sky/README.md`](./sky/README.md). Display mockups: [`sky/explanation/display.md`](./sky/explanation/display.md). Architecture: [`sky/explanation/architecture.md`](./sky/explanation/architecture.md). Spec: [`spec/sky-ticker.md`](./spec/sky-ticker.md). Plan: [`../SKY-PLAN.md`](../SKY-PLAN.md). Sky firmware installs: [ESP32](./sky/how-to/install-esp.md) and [Pico 2 W](./sky/how-to/install-pico.md).

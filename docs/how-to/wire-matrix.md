@@ -1,6 +1,6 @@
 # Wire the 64×32 HUB75 matrix to the Pico 2 W
 
-Connect an Adafruit 64×32 RGB LED matrix (ADA2278, 1/16 scan) and diagnostic button to a Raspberry Pi Pico 2 W (RP2350) using the pin assignments compiled into [`crates/ticker-pico/src/main.rs`](../../crates/ticker-pico/src/main.rs).
+Connect an Adafruit 64×32 RGB LED matrix (ADA2278, 1/16 scan) and diagnostic button to a Raspberry Pi Pico 2 W (RP2350). Thameslink Ticker and Sky Ticker use the same pin assignments, compiled into [`crates/ticker-pico/src/main.rs`](../../crates/ticker-pico/src/main.rs) and [`crates/sky-pico/src/main.rs`](../../crates/sky-pico/src/main.rs).
 
 ## What you need
 
@@ -83,7 +83,7 @@ Wire each HUB75 pin to the matching Pico 2 W GPIO:
 
 ## Diagnostic button (optional)
 
-`ticker-pico` configures `GP15` with an internal pull-up resistor (`Pull::Up`) and triggers a diagnostic flash on a falling edge.
+`ticker-pico` and `sky-pico` configure `GP15` with an internal pull-up resistor (`Pull::Up`) and trigger a diagnostic flash on a falling edge.
 
 | Component | Pico GPIO | Pico Physical Pin | Notes |
 | --- | --- | --- | --- |
@@ -95,4 +95,4 @@ Wire each HUB75 pin to the matching Pico 2 W GPIO:
 1. Confirm you plugged the IDC ribbon into the matrix socket labelled **`INPUT`** (or `IN`), not `OUTPUT`.
 2. Verify `VSYS` (Pin 39) receives `+5 V` and `3V3` (Pin 36) is unconnected.
 3. Check that `GND` is shared between the screw terminal, the matrix power harness, and the Pico.
-4. Flash the firmware by following [Install Thameslink Ticker on Pico 2 W](./install-pico.md), then press the `GP15` button to confirm the matrix lights with the diagnostic flash.
+4. Flash the firmware by following [Install Thameslink Ticker on Pico 2 W](./install-pico.md) or [Install Sky Ticker on Pico 2 W](../sky/how-to/install-pico.md), then press the `GP15` button to confirm the matrix lights with the diagnostic flash.

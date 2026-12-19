@@ -49,4 +49,6 @@ Exact strings live in `sky-protocol` tests (`display_strings`, `london_direction
 - Product plan: [`../../../SKY-PLAN.md`](../../../SKY-PLAN.md)
 - Spec: [`../../spec/sky-ticker.md`](../../spec/sky-ticker.md)
 - Extraction: [Extracting Sky Ticker](./extraction.md)
+- Architecture: [Sky Ticker architecture](./architecture.md)
 - Install: [Install Sky Ticker on the ESP32](../how-to/install-esp.md) · [Install Sky Ticker on Pico 2 W](../how-to/install-pico.md)
+- Pico wiring drawing: [Wire the 64×32 matrix](../../how-to/wire-matrix.md)

@@ -8,6 +8,8 @@ Flash `sky-pico` to a Raspberry Pi Pico 2 W (RP2350) that shares the same 64×32
 
 Reuse the RP2350 target and wiring from [Install Thameslink Ticker on Pico 2 W](../../how-to/install-pico.md) and [Wire the 64×32 HUB75 matrix](../../how-to/wire-matrix.md).
 
+![Pico 2 W to 64x32 HUB75 matrix wiring diagram](../../assets/pico-hub75-wiring.svg)
+
 ```bash
 mise run install-pico-target
 bws run -- cargo build -p sky-pico --release --target thumbv8m.main-none-eabihf

@@ -1,5 +1,5 @@
 pub const OPENAPI_SPEC_YAML: &str = include_str!("../../../docs/sky/openapi/sky-api.yaml");
-pub const FAVICON_SVG: &str = include_str!("../../../docs/assets/logo.svg");
+pub const FAVICON_SVG: &str = include_str!("../../../docs/assets/sky-logo.svg");
 
 pub const SWAGGER_UI_HTML: &str = r##"<!doctype html>
 <html lang="en">

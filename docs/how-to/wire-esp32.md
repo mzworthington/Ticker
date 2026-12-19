@@ -46,4 +46,4 @@ GPIO4 is an input with a pull-up. One leg to GPIO4, the other to GND. A press fl
 
 ## Which board is live
 
-Only the board with the ribbon drives the panel. Flash with [Install on the ELEGOO ESP32](./install-esp.md) or [Install on Pico 2 W](./install-pico.md).
+Only the board with the ribbon drives the panel. Flash Thameslink with [Install on the ELEGOO ESP32](./install-esp.md) or [Install on Pico 2 W](./install-pico.md). Flash Sky Ticker with [Install Sky Ticker on the ESP32](../sky/how-to/install-esp.md) or [Install Sky Ticker on Pico 2 W](../sky/how-to/install-pico.md).
