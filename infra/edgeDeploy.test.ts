@@ -81,3 +81,17 @@ test("CI detect writes printer flags without pnpm stdout", () => {
     /pnpm[^\n]*exec[^\n]*printEdgeDeploy\.ts[^\n]*GITHUB_OUTPUT/,
   );
 });
+
+test("CI releases sky-pico firmware on sky-pico-v tags", () => {
+  const workflowFromInfra = resolve(
+    process.cwd(),
+    "../.github/workflows/ci.yml",
+  );
+  const workflowPath = existsSync(workflowFromInfra)
+    ? workflowFromInfra
+    : resolve(process.cwd(), ".github/workflows/ci.yml");
+  const workflow = readFileSync(workflowPath, "utf8");
+  assert.match(workflow, /release-sky-pico:/);
+  assert.match(workflow, /sky-pico-v\*/);
+  assert.match(workflow, /cargo build -p sky-pico --release --target thumbv8m.main-none-eabihf/);
+});

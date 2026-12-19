@@ -238,7 +238,11 @@ pub fn display_lines(sighting: &AircraftSighting) -> DisplayLines {
     let mut route = Token::from_truncated("");
     let _ = write!(route.0, "TO {dest} {dir}");
     let mut range = Token::from_truncated("");
-    let _ = write!(range.0, "{:.1}NM", sighting.distance_nm);
+    if sighting.distance_nm >= 9.95 {
+        let _ = write!(range.0, "{:.0}NM", sighting.distance_nm);
+    } else {
+        let _ = write!(range.0, "{:.1}NM", sighting.distance_nm);
+    }
     DisplayLines {
         airline,
         aircraft_type: sighting.type_icao.clone(),

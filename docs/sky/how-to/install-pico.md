@@ -4,6 +4,8 @@ Flash `sky-pico` to a Raspberry Pi Pico 2 W (RP2350) that shares the same 64×32
 
 `WIFI_SSID`, `WIFI_PASSWORD`, and `SKY_TICKER_API_KEY` are read at compile time.
 
+> [`crates/sky-pico/src/main.rs`](../../../crates/sky-pico/src/main.rs) currently reads those values via `option_env!`. The prebuilt `sky-pico-*.uf2` asset from the `release-sky-pico` job in [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) is built without those secrets, so until runtime provisioning is added, build a local `.uf2` with your credentials.
+
 Reuse the RP2350 target and wiring from [Install Thameslink Ticker on Pico 2 W](../../how-to/install-pico.md) and [Wire the 64×32 HUB75 matrix](../../how-to/wire-matrix.md).
 
 ```bash

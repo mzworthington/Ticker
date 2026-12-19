@@ -1,7 +1,7 @@
 {
   "disabled": false,
   "lastTestOutcome": "pass",
-  "lastTestCommand": "cargo fmt && cargo test -p sky-esp --test shared_bearer && cargo clippy --workspace --all-targets --all-features -- -D warnings",
-  "lastTestAt": "2026-12-19T14:40:09.571Z",
+  "lastTestCommand": "cargo test -p sky-display --test dump_mockups -- --exact dump_sky_matrix_mockups && cp /tmp/sky-matrix-mockups.svg docs/assets/sky-matrix-mockups.svg && wc -c docs/assets/sky-matrix-mockups.svg",
+  "lastTestAt": "2026-12-19T16:17:01.068Z",
   "codeChanged": false
 }

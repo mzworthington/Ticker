@@ -53,6 +53,13 @@ pub fn render_sky_frame(payload: &SkyPayload, elapsed_secs: u32) -> FrameBuffer 
     paint_logo(&mut frame, sighting.logo_id.as_str());
     let lines = display_lines(sighting);
     draw_text(&mut frame, lines.airline.as_str(), 18, 1, Rgb8::WHITE);
+    draw_text(
+        &mut frame,
+        lines.range.as_str(),
+        right_aligned_origin(lines.range.as_str()),
+        1,
+        Rgb8::WHITE,
+    );
     draw_text(&mut frame, lines.aircraft_type.as_str(), 18, 9, Rgb8::CYAN);
     draw_text(&mut frame, lines.route.as_str(), 1, 18, Rgb8::WHITE);
     draw_text(
@@ -62,8 +69,23 @@ pub fn render_sky_frame(payload: &SkyPayload, elapsed_secs: u32) -> FrameBuffer 
         25,
         Rgb8::AMBER,
     );
-    draw_text(&mut frame, lines.range.as_str(), 40, 25, Rgb8::WHITE);
     frame
+}
+
+const fn text_width(text: &str) -> usize {
+    let glyphs = text.len();
+    if glyphs == 0 {
+        0
+    } else {
+        glyphs
+            .saturating_sub(1)
+            .saturating_mul(GLYPH_ADVANCE)
+            .saturating_add(5)
+    }
+}
+
+const fn right_aligned_origin(text: &str) -> usize {
+    FRAME_WIDTH.saturating_sub(text_width(text))
 }
 
 #[must_use]

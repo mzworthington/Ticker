@@ -6,7 +6,7 @@ The matrix stays black when the sky is empty. When airborne aircraft are inside 
 
 ![64x32 HUB75 Sky Ticker mockups showing empty sky, inbound, outbound, overflight, unknown logo, NO DATA, ALL CLEAR, and AUTH/NET](../../assets/sky-matrix-mockups.svg)
 
-The panel uses the shared `sky-display` layout: 16×16 logo at the top-left, airline at `(18,1)`, type at `(18,9)`, route at `(1,18)`, amber London label at `(1,25)`, range at `(40,25)`. `SKY-PLAN.md` sketches `TO LGW` beside `IN LON` with the range centred below; firmware draws `TO LGW IN` on the route row and the range on the bottom row, where `4.2NM` clips the final `M`.
+The panel uses the shared `sky-display` layout: 16×16 logo at the top-left, airline at `(18,1)`, range right-aligned on the airline row, type at `(18,9)`, route at `(1,18)`, amber London label at `(1,25)`. Distances under 10 NM render as `4.2NM`; 10 NM and above drop the decimal (`10NM`) so the five-glyph range stays on the 64-pixel panel. `SKY-PLAN.md` sketches `TO LGW` beside `IN LON` with the range centred below; firmware draws `TO LGW IN` on the route row and the range beside the airline.
 
 ## Payload to pixels
 

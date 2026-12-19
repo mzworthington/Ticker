@@ -10,3 +10,11 @@ fn inbound_sighting_formats_destination_and_direction() {
     assert_eq!(lines.range.as_str(), "4.2NM");
     assert_eq!(sighting.london, LondonDirection::Inbound);
 }
+
+#[test]
+fn ten_nm_range_drops_the_decimal_so_the_string_stays_five_glyphs() {
+    let mut sighting = AircraftSighting::example_inbound();
+    sighting.distance_nm = 10.0;
+    let lines = display_lines(&sighting);
+    assert_eq!(lines.range.as_str(), "10NM");
+}
