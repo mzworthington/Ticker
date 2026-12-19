@@ -4,7 +4,7 @@ Nearby-aircraft glance for a second ELEGOO ESP32 + 64×32 matrix. The panel cycl
 
 | Quadrant | Start here |
 | --- | --- |
-| How-to | Reuse [Wire the ELEGOO ESP32](../how-to/wire-esp32.md). [Install Sky Ticker on the ESP32](./how-to/install-esp.md). |
+| How-to | Reuse [Wire the ELEGOO ESP32](../how-to/wire-esp32.md). [Install Sky Ticker on the ESP32](./how-to/install-esp.md). [Deploy the Sky edge Worker](./how-to/deploy-edge.md). |
 | Reference | [Sky edge API](./reference/edge-api.md) · OpenAPI [`openapi/sky-api.yaml`](./openapi/sky-api.yaml) |
 | Explanation | Product plan [`../../SKY-PLAN.md`](../../SKY-PLAN.md) · spec [`../spec/sky-ticker.md`](../spec/sky-ticker.md) · [extraction](./explanation/extraction.md) |
 

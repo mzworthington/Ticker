@@ -3,6 +3,8 @@
 debug
 target
 crates/ticker-worker/build/
+crates/sky-worker/build/
+crates/sky-worker/build/
 # Wrangler / Miniflare local cache, state, and tmp bundles
 **/.wrangler/
 .dev.vars

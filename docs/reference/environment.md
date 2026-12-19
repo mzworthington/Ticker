@@ -5,6 +5,8 @@ Names only. Never commit values. Local: hydrate with Bitwarden (`bws run`) or ex
 | Name | Used by | Purpose |
 | --- | --- | --- |
 | `THAMESLINK_TICKER_API_KEY` | Worker, Pico, Pulumi / CI | Shared Bearer secret (Worker binding name); you generate it |
+| `SKY_TICKER_API_KEY` | Sky Worker, Sky ESP32, Pulumi / CI | Sky Ticker Bearer secret; you generate it |
+| `ADSBLOL_API_KEY` | Sky Worker, Pulumi / CI | Optional adsb.lol fallback key |
 | `RAILDATA_CONSUMER_KEY` | Worker, Pulumi / CI | Rail Data Marketplace LDBWS Consumer Key sent as `x-apikey` to `api1.raildata.org.uk` |
 | `THAMESLINK_RAILDATA_CONSUMER_KEY` | Pulumi local alias | Accepted when `RAILDATA_CONSUMER_KEY` is unset |
 | `RAILDATA_CONSUMER_SECRET` | RDM account | Issued alongside `RAILDATA_CONSUMER_KEY`; not sent for LDBWS `x-apikey` auth |

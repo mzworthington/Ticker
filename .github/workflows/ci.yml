@@ -104,18 +104,34 @@ jobs:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     outputs:
-      deploy: ${{ steps.diff.outputs.deploy }}
+      deploy: ${{ steps.diff.outputs.thameslink }}
+      deploy_sky: ${{ steps.diff.outputs.sky }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11.20.0
+
+      - name: Install infra deps
+        run: pnpm install --frozen-lockfile
+        working-directory: infra
+
       - name: Check worker/protocol/infra paths
         id: diff
         run: |
           if [ "${{ github.event.inputs.force_deploy }}" = "true" ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "thameslink=true" >> "$GITHUB_OUTPUT"
+            echo "sky=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -124,16 +140,13 @@ jobs:
             if git rev-parse HEAD~1 >/dev/null 2>&1; then
               BASE="HEAD~1"
             else
-              echo "deploy=true" >> "$GITHUB_OUTPUT"
+              echo "thameslink=true" >> "$GITHUB_OUTPUT"
+              echo "sky=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           fi
 
-          if git diff --quiet "$BASE" HEAD -- crates/ticker-worker crates/ticker-protocol infra .github/workflows/ci.yml; then
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          fi
+          git diff --name-only "$BASE" HEAD | pnpm --dir infra exec tsx printEdgeDeploy.ts >> "$GITHUB_OUTPUT"
 
   deploy-edge:
     name: Pulumi up
@@ -191,6 +204,70 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           THAMESLINK_TICKER_API_KEY: ${{ secrets.THAMESLINK_TICKER_API_KEY }}
           RAILDATA_CONSUMER_KEY: ${{ secrets.RAILDATA_CONSUMER_KEY }}
+
+  deploy-sky-edge:
+    name: Pulumi up Sky Ticker
+    needs: [verify, detect-edge-changes]
+    if: needs.detect-edge-changes.outputs.deploy_sky == 'true'
+    runs-on: ubuntu-latest
+    environment: pulumi-prod
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Rust + wasm
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install worker-build
+        run: cargo install worker-build --locked
+
+      - name: Build Sky Worker Wasm
+        run: worker-build --release
+        working-directory: crates/sky-worker
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11.20.0
+
+      - name: Install Sky infra deps
+        run: pnpm install --frozen-lockfile
+        working-directory: infra/sky
+
+      - name: Require Sky Bearer secret
+        run: |
+          if [ -z "${SKY_TICKER_API_KEY}" ]; then
+            echo "SKY_TICKER_API_KEY is required to deploy sky-ticker" >&2
+            exit 1
+          fi
+        env:
+          SKY_TICKER_API_KEY: ${{ secrets.SKY_TICKER_API_KEY }}
+
+      # Secrets: CLOUDFLARE_API_TOKEN, PULUMI_ACCESS_TOKEN, SKY_TICKER_API_KEY
+      # Optional fallback quota: ADSBLOL_API_KEY
+      # Account/zone/hostname: infra/sky/Pulumi.prod.yaml
+      - name: Pulumi up
+        uses: pulumi/actions@v7
+        with:
+          command: up
+          stack-name: prod
+          work-dir: infra/sky
+          upsert: true
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          SKY_TICKER_API_KEY: ${{ secrets.SKY_TICKER_API_KEY }}
+          ADSBLOL_API_KEY: ${{ secrets.ADSBLOL_API_KEY }}
 
   release-pico:
     name: Release Pico firmware

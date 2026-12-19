@@ -77,4 +77,7 @@ run = "pnpm --dir infra test"
 
 [tasks.infra-typecheck]
 description = "Typecheck Pulumi TypeScript"
-run = "pnpm --dir infra typecheck"
+run = [
+  "pnpm --dir infra typecheck",
+  "pnpm --dir infra/sky typecheck",
+]

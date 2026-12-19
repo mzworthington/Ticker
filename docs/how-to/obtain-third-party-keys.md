@@ -23,6 +23,8 @@ Hourly forecast for HHE/LBG uses the public [Open-Meteo Forecast API](https://op
 
 This is what the matrix sends as `Authorization: Bearer …` when polling the edge.
 
+Sky Ticker uses a separate self-generated secret, `SKY_TICKER_API_KEY`. Do not reuse the Thameslink Bearer.
+
 ## Cloudflare and Pulumi (deploy only)
 
 | Credential | Where to get it |
