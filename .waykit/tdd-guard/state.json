@@ -1,7 +1,7 @@
 {
   "disabled": false,
   "lastTestOutcome": "pass",
-  "lastTestCommand": "cargo test -p sky-display --test dump_mockups -- --exact dump_sky_matrix_mockups && cp /tmp/sky-matrix-mockups.svg docs/assets/sky-matrix-mockups.svg && wc -c docs/assets/sky-matrix-mockups.svg",
-  "lastTestAt": "2026-12-19T16:17:01.068Z",
+  "lastTestCommand": "cargo test -p sky-pico --test core1_stack -- --exact core1_stack_holds_watch_clone_two_frames_and_logo_sprite && cargo check -p sky-pico --target thumbv8m.main-none-eabihf",
+  "lastTestAt": "2026-12-19T16:26:24.317Z",
   "codeChanged": false
 }

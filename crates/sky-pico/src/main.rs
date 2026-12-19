@@ -50,7 +50,7 @@ mod firmware {
     use embassy_sync::watch::Watch;
     use embassy_time::Timer;
     use panic_halt as _;
-    use sky_pico::{SkyPanelState, DIAGNOSTIC_FLASH_MS};
+    use sky_pico::{SkyPanelState, CORE1_STACK_BYTES, DIAGNOSTIC_FLASH_MS};
     use static_cell::StaticCell;
 
     use crate::hub75::{core1_render_loop, Hub75Pins};
@@ -69,7 +69,7 @@ mod firmware {
     static LATEST_POLLED_STATE: Mutex<CriticalSectionRawMutex, SkyPanelState> =
         Mutex::new(SkyPanelState::empty_sky());
     static LAST_POLL_OK: AtomicBool = AtomicBool::new(false);
-    static CORE1_STACK: StaticCell<Stack<16_384>> = StaticCell::new();
+    static CORE1_STACK: StaticCell<Stack<CORE1_STACK_BYTES>> = StaticCell::new();
 
     bind_interrupts!(struct Irqs {
         PIO0_IRQ_0 => PioInterruptHandler<PIO0>;

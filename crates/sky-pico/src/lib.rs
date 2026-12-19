@@ -14,3 +14,6 @@ pub use sky_display::{
 pub const USER_AGENT: &str = "sky-ticker-pico/0.1";
 pub const WORKSPACE_MEMBER: &str = "sky-pico";
 pub const DIAGNOSTIC_FLASH_MS: u32 = 2_000;
+/// Core1 paints a 6 KiB framebuffer while cloning a ~1 KiB `SkyPanelState`.
+/// 16 KiB overflowed on the first sighting and left the HUB75 panel dark.
+pub const CORE1_STACK_BYTES: usize = 32_768;
