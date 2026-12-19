@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import test from "node:test";
 
 import { edgeDeployFlags, skyDeployNeeded, thameslinkDeployNeeded } from "./edgeDeploy";
@@ -62,4 +64,20 @@ test("edge deploy flags name each product independently", () => {
     thameslink: false,
     sky: true,
   });
+});
+
+test("CI detect writes printer flags without pnpm stdout", () => {
+  const workflowFromInfra = resolve(
+    process.cwd(),
+    "../.github/workflows/ci.yml",
+  );
+  const workflowPath = existsSync(workflowFromInfra)
+    ? workflowFromInfra
+    : resolve(process.cwd(), ".github/workflows/ci.yml");
+  const workflow = readFileSync(workflowPath, "utf8");
+  assert.match(workflow, /printEdgeDeploy\.ts/);
+  assert.doesNotMatch(
+    workflow,
+    /pnpm[^\n]*exec[^\n]*printEdgeDeploy\.ts[^\n]*GITHUB_OUTPUT/,
+  );
 });

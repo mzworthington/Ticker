@@ -146,7 +146,7 @@ jobs:
             fi
           fi
 
-          git diff --name-only "$BASE" HEAD | pnpm --dir infra exec tsx printEdgeDeploy.ts >> "$GITHUB_OUTPUT"
+          git diff --name-only "$BASE" HEAD | (cd infra && node --import tsx printEdgeDeploy.ts) >> "$GITHUB_OUTPUT"
 
   deploy-edge:
     name: Pulumi up
