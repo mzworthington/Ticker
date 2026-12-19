@@ -1,0 +1,58 @@
+[package]
+name = "sky-pico"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "RP2350 Sky Ticker matrix firmware (embassy-rp)"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+cast_possible_wrap = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+[dependencies]
+heapless = { version = "0.8", default-features = false, features = ["serde"] }
+edge-auth = { path = "../edge-auth" }
+matrix-display = { path = "../matrix-display" }
+sky-display = { path = "../sky-display" }
+sky-protocol = { path = "../sky-protocol" }
+
+[target.'cfg(all(target_arch = "arm", target_os = "none"))'.dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+cyw43 = { version = "0.7", default-features = false }
+cyw43-pio = "0.10"
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+embassy-futures = "0.1"
+embassy-net = { version = "0.7", features = ["tcp", "dns", "dhcpv4", "medium-ethernet"] }
+embassy-rp = { version = "0.10", features = ["rp235xa", "time-driver", "binary-info", "critical-section-impl"] }
+embassy-sync = "0.8"
+embassy-time = "0.5"
+embassy-usb-logger = "0.6"
+log = "0.4"
+panic-halt = "1.0"
+rand_core = { version = "0.6", default-features = false }
+reqwless = { version = "0.13", default-features = false, features = ["embedded-tls"] }
+static_cell = "2.1"

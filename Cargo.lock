@@ -3540,6 +3540,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
 
 [[package]]
+name = "sky-display"
+version = "0.1.0"
+dependencies = [
+ "matrix-display",
+ "serde-json-core",
+ "sky-protocol",
+]
+
+[[package]]
 name = "sky-esp"
 version = "0.1.0"
 dependencies = [
@@ -3562,7 +3571,34 @@ dependencies = [
  "matrix-display",
  "matrix-esp",
  "reqwless 0.14.0",
- "serde-json-core",
+ "sky-display",
+ "sky-protocol",
+ "static_cell",
+]
+
+[[package]]
+name = "sky-pico"
+version = "0.1.0"
+dependencies = [
+ "cortex-m",
+ "cortex-m-rt",
+ "cyw43",
+ "cyw43-pio",
+ "edge-auth",
+ "embassy-executor",
+ "embassy-futures",
+ "embassy-net 0.7.1",
+ "embassy-rp",
+ "embassy-sync 0.8.0",
+ "embassy-time",
+ "embassy-usb-logger",
+ "heapless 0.8.0",
+ "log",
+ "matrix-display",
+ "panic-halt",
+ "rand_core 0.6.4",
+ "reqwless 0.13.0",
+ "sky-display",
  "sky-protocol",
  "static_cell",
 ]

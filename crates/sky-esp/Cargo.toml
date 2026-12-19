@@ -35,8 +35,8 @@ missing_panics_doc = "allow"
 [dependencies]
 matrix-display = { path = "../matrix-display" }
 matrix-esp = { path = "../matrix-esp" }
+sky-display = { path = "../sky-display" }
 sky-protocol = { path = "../sky-protocol" }
-serde-json-core = { version = "0.6", default-features = false }
 
 [dev-dependencies]
 edge-auth = { path = "../edge-auth" }

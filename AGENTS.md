@@ -16,4 +16,4 @@ Pinned in `mise.toml` (`mise install`): rustc/cargo with clippy + rustfmt + `was
 
 MCP: kit `default` in `.cursor/mcp.json`. Do not stack vendor profiles onto that file; use `wk mcp <profile> --project`, then `wk mcp restore --project`.
 
-Before handover: `mise run verify` (or `cargo fmt --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace --all-targets && cargo clippy -p ticker-worker --target wasm32-unknown-unknown -- -D warnings && cargo check -p ticker-pico --target thumbv8m.main-none-eabihf`). ESP32 firmware: `mise run check-esp` after `source ~/export-esp.sh`.
+Before handover: `mise run verify` (or `cargo fmt --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace --all-targets && cargo clippy -p ticker-worker --target wasm32-unknown-unknown -- -D warnings && cargo clippy -p sky-worker --target wasm32-unknown-unknown -- -D warnings && cargo check -p ticker-pico --target thumbv8m.main-none-eabihf && cargo check -p sky-pico --target thumbv8m.main-none-eabihf`). ESP32 firmware: `mise run check-esp` after `source ~/export-esp.sh`.

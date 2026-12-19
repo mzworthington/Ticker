@@ -5,10 +5,10 @@
 | **Project** | `ticker` workspace, product **Sky Ticker** |
 | **Repo** | `github.com/mzworthington/ticker` |
 | **Endpoint** | `https://sky-ticker.mzworthington.co.uk` |
-| **Kind** | Bet (personal calm-tech fixture on the same ESP32 + 64×32 matrix as Thameslink Ticker) |
+| **Kind** | Bet (personal calm-tech fixture on the same 64×32 matrix as Thameslink Ticker, on ESP32 or Pico 2 W) |
 | **Status** | Implementing |
 | **Owner** | Matthew Z Worthington |
-| **Stack** | Rust workspace (`sky-protocol`, `sky-worker`, `sky-esp`) sharing matrix/ESP/auth crates with Thameslink Ticker |
+| **Stack** | Rust workspace (`sky-protocol`, `sky-display`, `sky-worker`, `sky-esp`, `sky-pico`) sharing matrix/ESP/auth crates with Thameslink Ticker |
 
 This document is the Sky Ticker plan. Thameslink Ticker remains [`PLAN.md`](./PLAN.md). Production code lands via red → green.
 
@@ -41,7 +41,7 @@ Authenticated edge JSON, bench ESP32 fixture, one week of observation. Empty sky
 
 ### 1.6 Out of scope
 
-Phone/web UI, historical trails, military/emergency modes, Pico firmware for Sky Ticker, local RTL-SDR, commercial redistribution of ADS-B data, PostHog.
+Phone/web UI, historical trails, military/emergency modes, local RTL-SDR, commercial redistribution of ADS-B data, PostHog.
 
 ## 2. Display
 

@@ -57,6 +57,9 @@ jobs:
       - name: Check Pico firmware target
         run: cargo check -p ticker-pico --target thumbv8m.main-none-eabihf
 
+      - name: Check Sky Pico firmware target
+        run: cargo check -p sky-pico --target thumbv8m.main-none-eabihf
+
   verify-esp:
     name: Check ESP32 firmware
     runs-on: ubuntu-latest

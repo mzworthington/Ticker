@@ -10,7 +10,9 @@ members = [
     "crates/ticker-esp",
     "crates/sky-protocol",
     "crates/sky-worker",
+    "crates/sky-display",
     "crates/sky-esp",
+    "crates/sky-pico",
 ]
 
 [workspace.package]
