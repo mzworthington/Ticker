@@ -1,7 +1,7 @@
 {
   "disabled": false,
   "lastTestOutcome": "pass",
-  "lastTestCommand": "cargo clippy -p sky-esp --all-targets -- -D warnings && cargo test -p sky-esp && cargo clippy --workspace --all-targets --all-features -- -D warnings",
-  "lastTestAt": "2026-12-19T14:30:21.372Z",
+  "lastTestCommand": "cargo fmt && cargo test -p sky-esp --test shared_bearer && cargo clippy --workspace --all-targets --all-features -- -D warnings",
+  "lastTestAt": "2026-12-19T14:40:09.571Z",
   "codeChanged": false
 }

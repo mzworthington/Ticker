@@ -4,12 +4,12 @@ set -euo pipefail
 # One-line host installer for Thameslink Ticker on Raspberry Pi Pico 2 W (RP2350).
 # Downloads the latest GitHub Release .uf2 and flashes it over USB (picotool or BOOTSEL).
 #
-#   curl -fsSL https://raw.githubusercontent.com/mzworthington/thameslink-ticker/main/bin/install-pico | bash
+#   curl -fsSL https://raw.githubusercontent.com/mzworthington/ticker/main/bin/install-pico | bash
 #
 # With Bitwarden Secrets Manager (bws):
-#   bws run -- bash -c 'curl -fsSL https://raw.githubusercontent.com/mzworthington/thameslink-ticker/main/bin/install-pico | bash'
+#   bws run -- bash -c 'curl -fsSL https://raw.githubusercontent.com/mzworthington/ticker/main/bin/install-pico | bash'
 
-REPO="${GITHUB_REPO:-mzworthington/thameslink-ticker}"
+REPO="${GITHUB_REPO:-mzworthington/ticker}"
 API="https://api.github.com/repos/${REPO}/releases/latest"
 BOOTSEL_WAIT_SECONDS="${BOOTSEL_WAIT_SECONDS:-30}"
 

@@ -1,7 +1,6 @@
 use sky_protocol::SkyPayload;
-use subtle::ConstantTimeEq;
 
-const BEARER_PREFIX: &str = "Bearer ";
+pub use edge_auth::authorize_bearer;
 
 #[derive(Debug, Clone, PartialEq)]
 #[expect(
@@ -26,18 +25,4 @@ where
         return AuthOutcome::Unauthorized;
     }
     AuthOutcome::Ok(upstream())
-}
-
-#[must_use]
-pub fn authorize_bearer(authorization_header: Option<&str>, expected_key: &str) -> bool {
-    let Some(header) = authorization_header else {
-        return false;
-    };
-    let Some(token) = header.strip_prefix(BEARER_PREFIX) else {
-        return false;
-    };
-    if token.len() != expected_key.len() {
-        return false;
-    }
-    token.as_bytes().ct_eq(expected_key.as_bytes()).into()
 }

@@ -1,4 +1,4 @@
-use ticker_esp::{elegoo_esp32_wroom_pins, gpio_is_safe_esp32_output};
+use matrix_esp::{elegoo_esp32_wroom_pins, gpio_is_safe_esp32_output};
 
 #[test]
 fn elegoo_wroom_hub75_pins_avoid_flash_strap_and_uart() {

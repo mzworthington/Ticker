@@ -1,49 +1,11 @@
 use crate::font::{
-    detect_weather_icon, glyph_5x7, weather_label_for_icon, WeatherIcon, CLOUD_ICON_8X8,
-    FOG_ICON_8X8, FROST_ICON_8X8, RAIN_ICON_8X8, STORM_ICON_8X8, SUN_ICON_8X8,
+    detect_weather_icon, weather_label_for_icon, WeatherIcon, CLOUD_ICON_8X8, FOG_ICON_8X8,
+    FROST_ICON_8X8, RAIN_ICON_8X8, STORM_ICON_8X8, SUN_ICON_8X8,
 };
+use matrix_display::glyph_5x7;
 use ticker_protocol::{DisplayLine, TickerPayload, TrainSeverity};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct Rgb8 {
-    pub r: u8,
-    pub g: u8,
-    pub b: u8,
-}
-
-impl Rgb8 {
-    pub const BLACK: Self = Self { r: 0, g: 0, b: 0 };
-    pub const AMBER: Self = Self {
-        r: 255,
-        g: 140,
-        b: 0,
-    };
-    pub const CRIMSON: Self = Self {
-        r: 220,
-        g: 20,
-        b: 60,
-    };
-    pub const DODGER_BLUE: Self = Self {
-        r: 30,
-        g: 144,
-        b: 255,
-    };
-    pub const CLOUD: Self = Self {
-        r: 195,
-        g: 210,
-        b: 230,
-    };
-    pub const CYAN: Self = Self {
-        r: 120,
-        g: 220,
-        b: 255,
-    };
-    pub const WHITE: Self = Self {
-        r: 242,
-        g: 244,
-        b: 248,
-    };
-}
+pub use matrix_display::{FrameBuffer, Rgb8, FRAME_HEIGHT, FRAME_WIDTH};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BorderStyle {
@@ -187,8 +149,6 @@ impl DisplayState {
     }
 }
 
-pub const FRAME_WIDTH: usize = 64;
-pub const FRAME_HEIGHT: usize = 32;
 const TEXT_LEFT_MARGIN_X: usize = 3;
 const TRAIN_LINE1_Y: usize = 4;
 const TRAIN_LINE2_Y: usize = 12;
@@ -198,8 +158,6 @@ const WEATHER_LABEL_X: usize = 14;
 const GLYPH_WIDTH_PX: usize = 5;
 const GLYPH_HEIGHT_PX: usize = 7;
 const GLYPH_ADVANCE_X: usize = GLYPH_WIDTH_PX + 1;
-
-pub type FrameBuffer = [[Rgb8; FRAME_WIDTH]; FRAME_HEIGHT];
 
 #[must_use]
 pub fn render_frame(state: &DisplayState) -> FrameBuffer {

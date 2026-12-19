@@ -37,9 +37,16 @@ missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 
 [dependencies]
+matrix-display = { path = "../matrix-display" }
+matrix-esp = { path = "../matrix-esp" }
+
+[dev-dependencies]
+matrix-display = { path = "../matrix-display" }
+matrix-esp = { path = "../matrix-esp" }
 ticker-pico = { path = "../ticker-pico" }
 
 [target.'cfg(all(target_arch = "xtensa", target_os = "none"))'.dependencies]
+ticker-pico = { path = "../ticker-pico" }
 embedded-graphics = "0.8"
 embassy-executor = "0.10"
 embassy-net = { version = "0.9", features = ["dhcpv4", "medium-ethernet", "tcp", "dns"] }

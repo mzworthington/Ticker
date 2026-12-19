@@ -2,8 +2,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Project** | `thameslink-ticker` |
-| **Repo** | `github.com/mzworthington/thameslink-ticker` |
+| **Project** | Thameslink Ticker |
+| **Repo** | `github.com/mzworthington/ticker` |
 | **Endpoint** | `https://thameslink-ticker.mzworthington.co.uk` |
 | **Kind** | Bet (personal calm-tech fixture + Rust craftsmanship exercise) |
 | **Status** | Ready for Design (spec → TDD → XFN) |
@@ -11,7 +11,7 @@
 | **Stack** | Rust workspace (`ticker-protocol`, `ticker-worker`, `ticker-pico`) · Pulumi Cloudflare (`infra/`) · Bitwarden Secrets Manager (`bws`) |
 | **Waykit** | Hexagonal core · TDD short loop · XFN matrix · Mermaid docs · conventional commits |
 
-This document is the **plan**, not the codebase. It captures the product bet, bounded contexts, contracts, behavior catalog, XFN matrix, and phased skill routing. Production code lands only via red → green under `agent-tdd` / TDD Guard. Agent handshake: [AGENTS.md](./AGENTS.md); kit index: `~/.agents/AGENTS.md`.
+This document is the **Thameslink Ticker plan**, not the codebase. The GitHub repo is [`mzworthington/ticker`](https://github.com/mzworthington/ticker). Sky Ticker lives in [`SKY-PLAN.md`](./SKY-PLAN.md). Production code lands only via red → green under `agent-tdd` / TDD Guard. Agent handshake: [AGENTS.md](./AGENTS.md); kit index: `~/.agents/AGENTS.md`.
 
 ---
 

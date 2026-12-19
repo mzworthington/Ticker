@@ -2,8 +2,8 @@
 
 mod logos;
 
+use matrix_display::{FrameBuffer, Rgb8, FRAME_HEIGHT, FRAME_WIDTH};
 use sky_protocol::{cycle_index, display_lines, london_label, SkyPayload};
-use ticker_pico::{FrameBuffer, Rgb8, FRAME_HEIGHT, FRAME_WIDTH};
 
 use logos::{logo_sprite, LOGO_SIZE};
 
@@ -11,7 +11,7 @@ pub const EDGE_URL: &str = "https://sky-ticker.mzworthington.co.uk/";
 pub const USER_AGENT: &str = "sky-ticker-esp/0.1";
 pub const POLL_INTERVAL_SECS: u64 = 5;
 
-pub use ticker_esp::{elegoo_esp32_wroom_pins, paint_frame, Esp32Hub75Pins, PanelPixels};
+pub use matrix_esp::{elegoo_esp32_wroom_pins, paint_frame, Esp32Hub75Pins, PanelPixels};
 
 #[must_use]
 pub fn logo_resolves(logo_id: &str) -> bool {

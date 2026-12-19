@@ -1,7 +1,6 @@
+use matrix_display::{Rgb8, FRAME_HEIGHT, FRAME_WIDTH};
 use ticker_esp::{paint_frame, PanelPixels};
-use ticker_pico::{
-    render_frame, BorderStyle, DisplayLine, DisplayState, Rgb8, FRAME_HEIGHT, FRAME_WIDTH,
-};
+use ticker_pico::{render_frame, BorderStyle, DisplayLine, DisplayState};
 
 struct RecordingPanel {
     pixels: [[Rgb8; FRAME_WIDTH]; FRAME_HEIGHT],

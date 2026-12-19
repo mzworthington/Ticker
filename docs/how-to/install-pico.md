@@ -17,20 +17,20 @@ Flash the latest `ticker-pico` GitHub Release `.uf2` to a Raspberry Pi Pico 2 W 
 Run on your host machine:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mzworthington/thameslink-ticker/main/bin/install-pico | bash
+curl -fsSL https://raw.githubusercontent.com/mzworthington/ticker/main/bin/install-pico | bash
 ```
 
 Or hydrate credentials from Bitwarden Secrets Manager (`bws`):
 
 ```bash
-bws run -- bash -c 'curl -fsSL https://raw.githubusercontent.com/mzworthington/thameslink-ticker/main/bin/install-pico | bash'
+bws run -- bash -c 'curl -fsSL https://raw.githubusercontent.com/mzworthington/ticker/main/bin/install-pico | bash'
 ```
 
 ## Optional overrides
 
 | Variable | Purpose |
 | --- | --- |
-| `GITHUB_REPO` | Override `mzworthington/thameslink-ticker` |
+| `GITHUB_REPO` | Override `mzworthington/ticker` |
 | `GITHUB_TOKEN` | Authenticate GitHub API requests |
 | `UF2_PATH` | Flash a local `.uf2` file instead of downloading a Release |
 | `BOOTSEL_WAIT_SECONDS` | Seconds to wait for the `RP2350` USB volume (default `30`) |

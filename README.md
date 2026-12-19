@@ -1,13 +1,13 @@
 <p align="left">
-  <img src="./docs/assets/logo.svg" alt="thameslink-ticker logo" width="64" height="64" />
+  <img src="./docs/assets/logo.svg" alt="ticker logo" width="64" height="64" />
 </p>
 
-# thameslink-ticker
+# ticker
 
-[![CI](https://img.shields.io/github/actions/workflow/status/mzworthington/thameslink-ticker/ci.yml?branch=main&style=for-the-badge&logo=github-actions&label=CI)](https://github.com/mzworthington/thameslink-ticker/actions/workflows/ci.yml)
-[![CodeQL](https://img.shields.io/github/actions/workflow/status/mzworthington/thameslink-ticker/codeql.yml?branch=main&style=for-the-badge&logo=github&label=CodeQL)](https://github.com/mzworthington/thameslink-ticker/actions/workflows/codeql.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/mzworthington/ticker/ci.yml?branch=main&style=for-the-badge&logo=github-actions&label=CI)](https://github.com/mzworthington/ticker/actions/workflows/ci.yml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/mzworthington/ticker/codeql.yml?branch=main&style=for-the-badge&logo=github&label=CodeQL)](https://github.com/mzworthington/ticker/actions/workflows/codeql.yml)
 
-A dark-by-default doorway matrix for the Haywards Heath → London Bridge Thameslink commute. The panel stays black when trains and weather are fine, and lights only for real delays, cancellations, rain, or frost.
+One workspace, two household matrix fixtures. **Thameslink Ticker** stays dark when the Haywards Heath commute is fine. **Sky Ticker** stays dark when the sky over the house is empty.
 
 ## Docs
 
@@ -18,16 +18,19 @@ Start at [`docs/README.md`](./docs/README.md):
 - Reference: edge API and environment names
 - Explanation: C4 architecture, poll sequence, dark-means-good flow
 
-Wire contract (source of truth): [`docs/openapi/ticker-api.yaml`](./docs/openapi/ticker-api.yaml). Product bet: [`PLAN.md`](./PLAN.md).
+Thameslink wire contract: [`docs/openapi/ticker-api.yaml`](./docs/openapi/ticker-api.yaml). Product bets: [`PLAN.md`](./PLAN.md) and [`SKY-PLAN.md`](./SKY-PLAN.md). Live edges stay `thameslink-ticker.mzworthington.co.uk` and `sky-ticker.mzworthington.co.uk`.
 
 ## Workspace
 
 | Crate | Role |
 | --- | --- |
-| `ticker-protocol` | `#![no_std]` payload types and pure evaluators |
-| `ticker-worker` | Cloudflare Worker (Wasm) edge aggregator |
+| `matrix-display` | Shared 64×32 framebuffer, palette, and 5×7 glyphs |
+| `matrix-esp` | ELEGOO ESP32 HUB75 pins and `paint_frame` |
+| `edge-auth` | Shared Bearer compare and Authorization header formatting |
+| `ticker-protocol` | `#![no_std]` Thameslink payload types and pure evaluators |
+| `ticker-worker` | Thameslink Cloudflare Worker (Wasm) edge aggregator |
 | `ticker-pico` | Pico 2 W firmware (embassy) |
-| `ticker-esp` | ELEGOO ESP32-WROOM-32 firmware (esp-hal) |
+| `ticker-esp` | ELEGOO ESP32-WROOM-32 Thameslink firmware (esp-hal) |
 | `sky-protocol` | `#![no_std]` Sky Ticker payload, ranking, London direction |
 | `sky-worker` | Cloudflare Worker that fuses ADS-B and route data |
 | `sky-esp` | Second ELEGOO ESP32 firmware for the nearby-aircraft glance |

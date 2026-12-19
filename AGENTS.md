@@ -4,7 +4,7 @@ Standards and lifecycle agents live in `~/.agents` ([Waykit](https://github.com/
 
 Start from `~/.agents/AGENTS.md`. Do not bulk-read philosophy, SOPs, or skills. Do not copy the kit routing table into this file.
 
-## thameslink-ticker notes
+## ticker notes
 
 - Stack is **Rust** / Cargo. Load `skills/lang-rust` for idioms and hexagonal layout; `lang-rust-review` for crate/diff reviews; `lang-rust-port` when rewriting other languages into Rust.
 - Prefer vertical slices and ports-and-adapters; composition root wires adapters.

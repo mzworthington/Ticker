@@ -1,6 +1,6 @@
+use matrix_display::Rgb8;
 use sky_esp::render_sky_frame;
 use sky_protocol::SkyPayload;
-use ticker_pico::Rgb8;
 
 #[test]
 fn empty_sky_renders_a_fully_dark_matrix() {

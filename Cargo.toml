@@ -1,6 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
+    "crates/matrix-display",
+    "crates/matrix-esp",
+    "crates/edge-auth",
     "crates/ticker-protocol",
     "crates/ticker-worker",
     "crates/ticker-pico",

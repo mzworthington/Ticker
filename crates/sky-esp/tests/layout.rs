@@ -1,6 +1,6 @@
+use matrix_display::Rgb8;
 use sky_esp::render_sky_frame;
 use sky_protocol::{AircraftSighting, SkyPayload};
-use ticker_pico::Rgb8;
 
 #[test]
 fn inbound_sighting_lights_the_logo_cell_and_text_bands() {

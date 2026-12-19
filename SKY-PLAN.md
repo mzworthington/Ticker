@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | **Project** | `ticker` workspace, product **Sky Ticker** |
-| **Repo** | `github.com/mzworthington/thameslink-ticker` (rename to `ticker` when ready) |
+| **Repo** | `github.com/mzworthington/ticker` |
 | **Endpoint** | `https://sky-ticker.mzworthington.co.uk` |
 | **Kind** | Bet (personal calm-tech fixture on the same ESP32 + 64×32 matrix as Thameslink Ticker) |
 | **Status** | Implementing |

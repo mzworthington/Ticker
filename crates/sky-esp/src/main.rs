@@ -21,6 +21,7 @@ mod firmware {
     use alloc::vec;
     use esp_backtrace as _;
 
+    use edge_auth::format_bearer_header;
     use embassy_executor::Spawner;
     use embassy_net::dns::DnsSocket;
     use embassy_net::tcp::client::{TcpClient, TcpClientState};
@@ -40,6 +41,8 @@ mod firmware {
         AuthenticationMethodConfig, Config, ControllerConfig, Interface, PowerSaveMode,
         WifiController,
     };
+    use matrix_display::{FrameBuffer, Rgb8};
+    use matrix_esp::DIAGNOSTIC_FLASH_MS;
     use reqwless::client::{HttpClient, TlsConfig, TlsVerify};
     use reqwless::request::{Method, RequestBuilder as _};
     use sky_esp::{
@@ -47,7 +50,6 @@ mod firmware {
         render_sky_frame, PanelPixels, SkyPollError, EDGE_URL, POLL_INTERVAL_SECS, USER_AGENT,
     };
     use sky_protocol::SkyPayload;
-    use ticker_pico::{format_bearer_header, FrameBuffer, Rgb8, DIAGNOSTIC_FLASH_MS};
 
     esp_bootloader_esp_idf::esp_app_desc!();
 

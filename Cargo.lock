@@ -828,6 +828,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "edge-auth"
+version = "0.1.0"
+dependencies = [
+ "heapless 0.8.0",
+ "subtle",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2600,6 +2608,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e7465ac9959cc2b1404e8e2367b43684a6d13790fe23056cc8c6c5a6b7bcb94"
 
 [[package]]
+name = "matrix-display"
+version = "0.1.0"
+
+[[package]]
+name = "matrix-esp"
+version = "0.1.0"
+dependencies = [
+ "matrix-display",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3525,6 +3544,7 @@ name = "sky-esp"
 version = "0.1.0"
 dependencies = [
  "der 0.8.3",
+ "edge-auth",
  "embassy-executor",
  "embassy-net 0.9.1",
  "embassy-time",
@@ -3539,12 +3559,12 @@ dependencies = [
  "esp-radio",
  "esp-rtos",
  "log",
+ "matrix-display",
+ "matrix-esp",
  "reqwless 0.14.0",
  "serde-json-core",
  "sky-protocol",
  "static_cell",
- "ticker-esp",
- "ticker-pico",
 ]
 
 [[package]]
@@ -3561,11 +3581,11 @@ dependencies = [
 name = "sky-worker"
 version = "0.1.0"
 dependencies = [
+ "edge-auth",
  "heapless 0.8.0",
  "serde",
  "serde_json",
  "sky-protocol",
- "subtle",
  "wasm-bindgen",
  "worker",
 ]
@@ -3851,6 +3871,8 @@ dependencies = [
  "esp-radio",
  "esp-rtos",
  "log",
+ "matrix-display",
+ "matrix-esp",
  "reqwless 0.14.0",
  "static_cell",
  "ticker-pico",
@@ -3864,6 +3886,7 @@ dependencies = [
  "cortex-m-rt",
  "cyw43",
  "cyw43-pio",
+ "edge-auth",
  "embassy-executor",
  "embassy-futures",
  "embassy-net 0.7.1",
@@ -3873,6 +3896,7 @@ dependencies = [
  "embassy-usb-logger",
  "heapless 0.8.0",
  "log",
+ "matrix-display",
  "panic-halt",
  "rand_core 0.6.4",
  "reqwless 0.13.0",
@@ -3895,9 +3919,9 @@ dependencies = [
 name = "ticker-worker"
 version = "0.1.0"
 dependencies = [
+ "edge-auth",
  "serde",
  "serde_json",
- "subtle",
  "ticker-protocol",
  "wasm-bindgen",
  "worker",

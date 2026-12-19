@@ -1,4 +1,3 @@
-use heapless::String;
 use ticker_protocol::{should_poll_commute, TickerPayload, UkCivilTime};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -26,18 +25,10 @@ pub trait EdgeHttpClient {
 
 pub const EDGE_POLL_PATH: &str = "/";
 
-const BEARER_PREFIX: &str = "Bearer ";
-const AUTH_CAPACITY: usize = 128;
-
-pub fn format_bearer_header(api_key: &str) -> Result<String<AUTH_CAPACITY>, EdgePollError> {
-    let mut authorization = String::<AUTH_CAPACITY>::new();
-    authorization
-        .push_str(BEARER_PREFIX)
-        .map_err(|()| EdgePollError::Buffer)?;
-    authorization
-        .push_str(api_key)
-        .map_err(|()| EdgePollError::Buffer)?;
-    Ok(authorization)
+pub fn format_bearer_header(
+    api_key: &str,
+) -> Result<heapless::String<{ edge_auth::AUTH_CAPACITY }>, EdgePollError> {
+    edge_auth::format_bearer_header(api_key).map_err(|_| EdgePollError::Buffer)
 }
 
 pub fn decode_edge_response(status: u16, body: &[u8]) -> Result<TickerPayload, EdgePollError> {

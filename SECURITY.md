@@ -4,7 +4,7 @@
 
 Do not open a public GitHub issue for reports that include exploit details or secrets.
 
-Use GitHub **Private vulnerability reporting** on this repo when enabled, or contact the maintainer for [mzworthington/thameslink-ticker](https://github.com/mzworthington/thameslink-ticker).
+Use GitHub **Private vulnerability reporting** on this repo when enabled, or contact the maintainer for [mzworthington/ticker](https://github.com/mzworthington/ticker).
 
 Include:
 

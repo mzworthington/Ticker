@@ -1,5 +1,5 @@
+use matrix_display::Rgb8;
 use sky_esp::render_diagnostic_frame;
-use ticker_pico::Rgb8;
 
 #[test]
 fn successful_poll_diagnostic_lights_pixels() {

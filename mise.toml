@@ -1,4 +1,4 @@
-# Thameslink Ticker toolchain: Rust workspace + Worker Wasm + Pulumi infra.
+# ticker workspace toolchain: Rust + Worker Wasm + Pulumi infra.
 # `mise install` then `mise trust` / activate this directory.
 [tools]
 rust = {

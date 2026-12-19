@@ -1,4 +1,4 @@
-use ticker_pico::Rgb8;
+use matrix_display::Rgb8;
 
 pub const LOGO_SIZE: usize = 16;
 

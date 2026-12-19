@@ -40,6 +40,8 @@ missing_panics_doc = "allow"
 [dependencies]
 heapless = { version = "0.8", default-features = false, features = ["serde"] }
 serde-json-core = { version = "0.6", default-features = false }
+edge-auth = { path = "../edge-auth" }
+matrix-display = { path = "../matrix-display" }
 ticker-protocol = { path = "../ticker-protocol" }
 
 [target.'cfg(all(target_arch = "arm", target_os = "none"))'.dependencies]

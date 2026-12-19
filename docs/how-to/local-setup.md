@@ -21,8 +21,8 @@ Optional after the core install:
 1. Clone and enter the repository:
 
    ```bash
-   git clone https://github.com/mzworthington/thameslink-ticker.git
-   cd thameslink-ticker
+   git clone https://github.com/mzworthington/ticker.git
+   cd ticker
    ```
 
 2. Trust and install the pinned toolchain (Rust 1.100.1 with clippy/rustfmt + `wasm32-unknown-unknown` + `thumbv8m.main-none-eabihf`, Node, pnpm, Pulumi, `bws`, `worker-build`):

@@ -33,12 +33,17 @@ missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 
 [dependencies]
+matrix-display = { path = "../matrix-display" }
+matrix-esp = { path = "../matrix-esp" }
 sky-protocol = { path = "../sky-protocol" }
-ticker-pico = { path = "../ticker-pico" }
-ticker-esp = { path = "../ticker-esp" }
 serde-json-core = { version = "0.6", default-features = false }
 
+[dev-dependencies]
+edge-auth = { path = "../edge-auth" }
+matrix-display = { path = "../matrix-display" }
+
 [target.'cfg(all(target_arch = "xtensa", target_os = "none"))'.dependencies]
+edge-auth = { path = "../edge-auth" }
 embedded-graphics = "0.8"
 embassy-executor = "0.10"
 embassy-net = { version = "0.9", features = ["dhcpv4", "medium-ethernet", "tcp", "dns"] }
