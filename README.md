@@ -1,6 +1,5 @@
 <p align="left">
-  <img src="./docs/assets/logo.svg" alt="Thameslink Ticker logo" width="64" height="64" />
-  <img src="./docs/assets/sky-logo.svg" alt="Sky Ticker logo" width="64" height="64" />
+  <img src="./docs/assets/ticker-logo.svg" alt="Ticker logo" width="64" height="64" />
 </p>
 
 # ticker
@@ -11,6 +10,10 @@
 Two household 64×32 LED matrices live in this workspace. Each one stays dark until it has something worth a glance. A Pico 2 W or an ELEGOO ESP32 drives the panel. A Rust Cloudflare Worker holds the live data.
 
 ## Thameslink Ticker
+
+<p align="left">
+  <img src="./docs/assets/logo.svg" alt="Thameslink Ticker logo" width="48" height="48" />
+</p>
 
 The doorway panel for the Haywards Heath to London Bridge commute. On weekday mornings it stays black when Thameslink is fine and the weather is ordinary. It lights for a delay, a cancellation, rain or frost.
 
@@ -24,6 +27,10 @@ The doorway panel for the Haywards Heath to London Bridge commute. On weekday mo
 The Worker reads Rail Data Marketplace departures and Open-Meteo. The fixture polls `https://thameslink-ticker.mzworthington.co.uk`. Display rules: [Dark means good](./docs/explanation/dark-means-good.md).
 
 ## Sky Ticker
+
+<p align="left">
+  <img src="./docs/assets/sky-logo.svg" alt="Sky Ticker logo" width="48" height="48" />
+</p>
 
 The nearby-aircraft glance. When the sky over the house is empty the panel stays black. When airborne aircraft are inside the nearby radius it cycles the nearest three, four seconds each, and paints airline, type, route, London direction and range.
 
