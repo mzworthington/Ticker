@@ -6,7 +6,7 @@
 | **Repo** | `github.com/mzworthington/ticker` |
 | **Endpoint** | `https://sky-ticker.mzworthington.co.uk` |
 | **Kind** | Bet (personal calm-tech fixture on the same 64×32 matrix as Thameslink Ticker, on ESP32 or Pico 2 W) |
-| **Status** | Implementing |
+| **Status** | Bench fixture proven; field week next |
 | **Owner** | Matthew Z Worthington |
 | **Stack** | Rust workspace (`sky-protocol`, `sky-display`, `sky-worker`, `sky-esp`, `sky-pico`) sharing matrix/ESP/auth crates with Thameslink Ticker |
 

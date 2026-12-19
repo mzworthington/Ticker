@@ -34,8 +34,8 @@
   <rect class="bg" width="1120" height="760"/>
 
   <!-- Header -->
-  <text x="32" y="38" class="title">Thameslink Ticker — Pico 2 W to 64×32 HUB75 Matrix Wiring</text>
-  <text x="32" y="58" class="subtitle">Pin mapping from crates/ticker-pico/src/main.rs · Adafruit ADA2278 (1/16 scan) · Shared 5 V power rail</text>
+  <text x="32" y="38" class="title">Pico 2 W to 64×32 HUB75 Matrix Wiring</text>
+  <text x="32" y="58" class="subtitle">Shared by ticker-pico and sky-pico · Adafruit ADA2278 (1/16 scan) · Shared 5 V power rail</text>
 
   <!-- Legend -->
   <g transform="translate(32, 74)">

@@ -1,6 +1,6 @@
 # System architecture
 
-Hexagonal Rust workspace: pure protocol types, a Cloudflare Worker edge, and a doorway fixture on either a Pico 2 W or an ELEGOO ESP32-WROOM-32. Secrets stay in Bitwarden; the published language at the edge is OpenAPI. The two boards do not share a binary; move the HUB75 ribbon to the one you flashed.
+Hexagonal Rust workspace: pure protocol types, a Cloudflare Worker edge, and a doorway fixture on either a Pico 2 W or an ELEGOO ESP32-WROOM-32. Secrets stay in Bitwarden; the published language at the edge is OpenAPI. The two boards do not share a binary; move the HUB75 ribbon to the one you flashed. Sky Ticker uses the same matrix wiring and a separate Worker: [Sky Ticker architecture](../sky/explanation/architecture.md).
 
 ## C4 context
 
@@ -100,3 +100,4 @@ flowchart TB
 
 - Sequence for one poll: [Poll path](./poll-path.md)
 - Severity and weather decisions: [Dark means good](./dark-means-good.md)
+- Nearby-aircraft containers: [Sky Ticker architecture](../sky/explanation/architecture.md)
