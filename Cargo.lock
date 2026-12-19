@@ -3521,6 +3521,56 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
 
 [[package]]
+name = "sky-esp"
+version = "0.1.0"
+dependencies = [
+ "der 0.8.3",
+ "embassy-executor",
+ "embassy-net 0.9.1",
+ "embassy-time",
+ "embedded-graphics",
+ "esp-alloc",
+ "esp-backtrace",
+ "esp-bootloader-esp-idf",
+ "esp-hal",
+ "esp-hub75",
+ "esp-log",
+ "esp-println",
+ "esp-radio",
+ "esp-rtos",
+ "log",
+ "reqwless 0.14.0",
+ "serde-json-core",
+ "sky-protocol",
+ "static_cell",
+ "ticker-esp",
+ "ticker-pico",
+]
+
+[[package]]
+name = "sky-protocol"
+version = "0.1.0"
+dependencies = [
+ "heapless 0.8.0",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+]
+
+[[package]]
+name = "sky-worker"
+version = "0.1.0"
+dependencies = [
+ "heapless 0.8.0",
+ "serde",
+ "serde_json",
+ "sky-protocol",
+ "subtle",
+ "wasm-bindgen",
+ "worker",
+]
+
+[[package]]
 name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -32,11 +32,12 @@ run = [
   "cargo clippy --workspace --all-targets --all-features -- -D warnings",
   "cargo test --workspace --all-targets",
   "cargo clippy -p ticker-worker --target wasm32-unknown-unknown -- -D warnings",
+  "cargo clippy -p sky-worker --target wasm32-unknown-unknown -- -D warnings",
   "cargo check -p ticker-pico --target thumbv8m.main-none-eabihf",
 ]
 
 [tasks.check-esp]
-description = "Typecheck ticker-esp for the ELEGOO ESP32-WROOM-32 (requires espup on PATH)"
+description = "Typecheck ticker-esp and sky-esp for the ELEGOO ESP32-WROOM-32 (requires espup on PATH)"
 run = """
 #!/usr/bin/env bash
 set -euo pipefail
@@ -49,6 +50,7 @@ if ! command -v xtensa-esp32-elf-gcc >/dev/null 2>&1 || ! rustup toolchain list 
   exit 1
 fi
 cargo +esp check -p ticker-esp --config crates/ticker-esp/.cargo/config-esp32.toml --release
+cargo +esp check -p sky-esp --config crates/sky-esp/.cargo/config-esp32.toml --release
 """
 
 [tasks.worker-build]

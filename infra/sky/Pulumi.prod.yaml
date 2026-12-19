@@ -1,0 +1,5 @@
+config:
+  sky-ticker:accountId: fe0bb0a89551958509fe4d65883026cc
+  sky-ticker:zoneName: mzworthington.co.uk
+  sky-ticker:hostname: sky-ticker.mzworthington.co.uk
+  sky-ticker:workerName: sky-ticker

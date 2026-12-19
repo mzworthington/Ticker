@@ -1,0 +1,23 @@
+name = "sky-ticker"
+main = "build/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+HOME_LAT = "51.0056"
+HOME_LON = "-0.1053"
+NEARBY_RADIUS_NM = "10"
+
+[secrets]
+required = ["SKY_TICKER_API_KEY"]
+
+[build]
+command = "cargo install -q worker-build && worker-build --release"
+
+[build.upload]
+format = "modules"
+dir = "build"
+main = "./index.js"
+
+[[build.upload.rules]]
+globs = ["**/*.wasm"]
+type = "CompiledWasm"

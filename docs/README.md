@@ -1,4 +1,8 @@
-# Thameslink Ticker docs
+# Ticker docs
+
+This workspace builds household matrix fixtures. **Thameslink Ticker** is the doorway train cue. **Sky Ticker** is the nearby-aircraft glance. Shared hardware notes live here; Sky pages are under [`sky/`](./sky/README.md).
+
+## Thameslink Ticker
 
 Doorway matrix that stays dark when Thameslink and weather are fine, and lights only for real exceptions during the weekday commute.
 
@@ -16,3 +20,7 @@ Doorway matrix that stays dark when Thameslink and weather are fine, and lights 
 - Security reporting: [`../SECURITY.md`](../SECURITY.md)
 
 Contract-first rule: change the OpenAPI document first when the payload shape changes. Host tests in `ticker-protocol` reject examples or schema fields the shared Rust types cannot accept.
+
+## Sky Ticker
+
+Nearby planes over the house: [`sky/README.md`](./sky/README.md). Spec: [`spec/sky-ticker.md`](./spec/sky-ticker.md). Plan: [`../SKY-PLAN.md`](../SKY-PLAN.md).

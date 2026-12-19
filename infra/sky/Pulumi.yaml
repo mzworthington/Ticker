@@ -1,0 +1,7 @@
+name: sky-ticker
+runtime:
+  name: nodejs
+  options:
+    packagemanager: pnpm
+    typescript: true
+description: Cloudflare Worker and custom domain for sky-ticker.mzworthington.co.uk

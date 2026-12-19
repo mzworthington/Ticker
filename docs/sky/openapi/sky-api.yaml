@@ -1,0 +1,155 @@
+openapi: 3.1.0
+info:
+  title: Sky Ticker Edge API
+  version: 0.1.0
+  summary: Nearby aircraft snapshot for the household ESP32 matrix.
+  description: |
+    Machine-to-machine JSON for the Sky Ticker fixture. The Worker fuses
+    adsb.fi or adsb.lol positions with adsbdb route and airline data.
+    Firmware never calls those vendors.
+  license:
+    name: UNLICENSED
+
+servers:
+  - url: /
+  - url: https://sky-ticker.mzworthington.co.uk
+
+paths:
+  /:
+    get:
+      operationId: getSkyPayload
+      summary: Fetch the current nearby-aircraft payload
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Nearby aircraft for the configured home point.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                examples:
+                  - public, max-age=5
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkyPayload"
+              examples:
+                emptySky:
+                  summary: No nearby airborne aircraft
+                  value:
+                    feed_ok: true
+                    home:
+                      lat: 51.0056
+                      lon: -0.1053
+                      radius_nm: 10
+                    aircraft: []
+                inboundGatwick:
+                  summary: British Airways inbound to Gatwick
+                  value:
+                    feed_ok: true
+                    home:
+                      lat: 51.0056
+                      lon: -0.1053
+                      radius_nm: 10
+                    aircraft:
+                      - hex: "4007ef"
+                        callsign: BAW2278
+                        airline_icao: BAW
+                        airline_iata: BA
+                        airline_name: British Airways
+                        type_icao: B772
+                        destination_iata: LGW
+                        destination_name: London Gatwick
+                        origin_iata: JFK
+                        london: inbound
+                        distance_nm: 4.2
+                        altitude_ft: 15000
+                        logo_id: BA
+                feedError:
+                  summary: Upstream failed and no fresh snapshot
+                  value:
+                    feed_ok: false
+                    home:
+                      lat: 51.0056
+                      lon: -0.1053
+                      radius_nm: 10
+                    aircraft: []
+        "401":
+          description: Missing or wrong Bearer token. No upstream call is made.
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    LondonDirection:
+      type: string
+      enum: [inbound, outbound, overflight, internal, unknown]
+    HomePoint:
+      type: object
+      required: [lat, lon, radius_nm]
+      properties:
+        lat:
+          type: number
+        lon:
+          type: number
+        radius_nm:
+          type: number
+    AircraftSighting:
+      type: object
+      required:
+        - hex
+        - callsign
+        - airline_icao
+        - airline_iata
+        - airline_name
+        - type_icao
+        - destination_iata
+        - destination_name
+        - origin_iata
+        - london
+        - distance_nm
+        - altitude_ft
+        - logo_id
+      properties:
+        hex:
+          type: string
+        callsign:
+          type: string
+        airline_icao:
+          type: string
+        airline_iata:
+          type: string
+        airline_name:
+          type: string
+        type_icao:
+          type: string
+        destination_iata:
+          type: string
+        destination_name:
+          type: string
+        origin_iata:
+          type: string
+        london:
+          $ref: "#/components/schemas/LondonDirection"
+        distance_nm:
+          type: number
+        altitude_ft:
+          type: integer
+        logo_id:
+          type: string
+    SkyPayload:
+      type: object
+      required: [feed_ok, home, aircraft]
+      properties:
+        feed_ok:
+          type: boolean
+        home:
+          $ref: "#/components/schemas/HomePoint"
+        aircraft:
+          type: array
+          maxItems: 3
+          items:
+            $ref: "#/components/schemas/AircraftSighting"

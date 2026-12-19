@@ -28,6 +28,9 @@ Wire contract (source of truth): [`docs/openapi/ticker-api.yaml`](./docs/openapi
 | `ticker-worker` | Cloudflare Worker (Wasm) edge aggregator |
 | `ticker-pico` | Pico 2 W firmware (embassy) |
 | `ticker-esp` | ELEGOO ESP32-WROOM-32 firmware (esp-hal) |
+| `sky-protocol` | `#![no_std]` Sky Ticker payload, ranking, London direction |
+| `sky-worker` | Cloudflare Worker that fuses ADS-B and route data |
+| `sky-esp` | Second ELEGOO ESP32 firmware for the nearby-aircraft glance |
 
 Toolchain: `mise install` (see [`docs/how-to/local-setup.md`](./docs/how-to/local-setup.md)).
 

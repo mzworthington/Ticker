@@ -5,6 +5,9 @@ members = [
     "crates/ticker-worker",
     "crates/ticker-pico",
     "crates/ticker-esp",
+    "crates/sky-protocol",
+    "crates/sky-worker",
+    "crates/sky-esp",
 ]
 
 [workspace.package]

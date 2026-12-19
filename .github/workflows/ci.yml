@@ -51,6 +51,9 @@ jobs:
       - name: Check Worker Wasm target
         run: cargo clippy -p ticker-worker --target wasm32-unknown-unknown -- -D warnings
 
+      - name: Check Sky Worker Wasm target
+        run: cargo clippy -p sky-worker --target wasm32-unknown-unknown -- -D warnings
+
       - name: Check Pico firmware target
         run: cargo check -p ticker-pico --target thumbv8m.main-none-eabihf
 
@@ -74,6 +77,9 @@ jobs:
 
       - name: Check ticker-esp
         run: cargo check -p ticker-esp --config crates/ticker-esp/.cargo/config-esp32.toml --release
+
+      - name: Check sky-esp
+        run: cargo check -p sky-esp --config crates/sky-esp/.cargo/config-esp32.toml --release
 
   merge-gate:
     name: Merge gate
