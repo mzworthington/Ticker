@@ -1,8 +1,8 @@
 #![no_std]
 
 pub use sky_display::{
-    decode_sky_response, logo_resolves, render_diagnostic_frame, render_sky_frame, SkyPollError,
-    EDGE_URL, POLL_INTERVAL_SECS,
+    decode_sky_response, logo_resolves, render_diagnostic_frame, render_sky_frame,
+    should_refresh_sighting, SkyPollError, EDGE_URL, POLL_INTERVAL_SECS,
 };
 
 pub const USER_AGENT: &str = "sky-ticker-esp/0.1";

@@ -13,8 +13,8 @@ use embassy_time::{Duration, Instant, Timer};
 use reqwless::client::{HttpClient, TlsConfig, TlsVerify};
 use reqwless::request::{Method, RequestBuilder as _};
 use sky_pico::{
-    decode_sky_response, format_bearer_header, SkyPanelState, SkyPollError, CYCLE_DWELL_SECS,
-    EDGE_URL, POLL_INTERVAL_SECS, USER_AGENT,
+    decode_sky_response, format_bearer_header, should_refresh_sighting, SkyPanelState,
+    SkyPollError, EDGE_URL, POLL_INTERVAL_SECS, USER_AGENT,
 };
 use sky_protocol::SkyPayload;
 use static_cell::StaticCell;
@@ -122,7 +122,7 @@ async fn poll_loop(
     let started = Instant::now();
     let mut latest = SkyPayload::empty_sky();
     let mut next_poll = Instant::now();
-    let mut last_cycle_slot = u32::MAX;
+    let mut last_published_elapsed = u32::MAX;
 
     loop {
         if Instant::now() >= next_poll {
@@ -156,12 +156,11 @@ async fn poll_loop(
         }
 
         let elapsed = u32::try_from(started.elapsed().as_secs()).unwrap_or(u32::MAX);
-        let slot = elapsed.checked_div(CYCLE_DWELL_SECS).unwrap_or(0);
-        if slot != last_cycle_slot {
+        if should_refresh_sighting(last_published_elapsed, elapsed) {
             let panel = SkyPanelState::sighting(latest.clone(), elapsed);
             *display.latest_polled.lock().await = panel.clone();
             display_tx.send(panel);
-            last_cycle_slot = slot;
+            last_published_elapsed = elapsed;
         }
 
         Timer::after(Duration::from_millis(50)).await;

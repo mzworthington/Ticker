@@ -47,7 +47,8 @@ mod firmware {
     use reqwless::request::{Method, RequestBuilder as _};
     use sky_esp::{
         decode_sky_response, elegoo_esp32_wroom_pins, paint_frame, render_diagnostic_frame,
-        render_sky_frame, PanelPixels, SkyPollError, EDGE_URL, POLL_INTERVAL_SECS, USER_AGENT,
+        render_sky_frame, should_refresh_sighting, PanelPixels, SkyPollError, EDGE_URL,
+        POLL_INTERVAL_SECS, USER_AGENT,
     };
     use sky_protocol::SkyPayload;
 
@@ -324,7 +325,7 @@ mod firmware {
         let mut last_poll_ok = false;
         let mut next_poll = Instant::now();
         let started = Instant::now();
-        let mut last_cycle_slot = u32::MAX;
+        let mut last_published_elapsed = u32::MAX;
 
         loop {
             if button.is_low() {
@@ -353,10 +354,9 @@ mod firmware {
             }
 
             let elapsed = u32::try_from(started.elapsed().as_secs()).unwrap_or(u32::MAX);
-            let slot = elapsed / 4;
-            if slot != last_cycle_slot {
+            if should_refresh_sighting(last_published_elapsed, elapsed) {
                 fb = show(&hub75, fb, &render_sky_frame(&latest, elapsed));
-                last_cycle_slot = slot;
+                last_published_elapsed = elapsed;
             }
 
             Timer::after(Duration::from_millis(50)).await;

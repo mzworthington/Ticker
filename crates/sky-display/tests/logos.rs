@@ -4,6 +4,14 @@ use sky_protocol::{AircraftSighting, SkyPayload};
 
 const V1_LOGO_IDS: &[&str] = &[
     "BA", "U2", "FR", "VS", "BY", "LS", "W6", "LH", "AF", "KL", "EK", "QR", "AA", "DL", "UA", "LM",
+    "TP", "TAP", "EI", "EIN", "DY", "NOZ", "D8", "VY", "VLG", "N0", "Z0", "NBT", "FI", "ICE", "B6",
+    "JBU", "LX", "SWR", "EW", "EWG", "BT", "BTI", "GR", "AUR", "TS", "TSC", "WS", "WJA", "DE",
+    "CFG", "XC", "CAI", "XQ", "SXS", "PC", "PGT", "TK", "THY", "A3", "AEE", "UX", "AEA", "I2",
+    "IBS", "KM", "KMM", "KQ", "KQA", "AT", "RAM", "GF", "GFA", "AI", "AIC", "SQ", "SIA", "CA",
+    "CCA", "MU", "CES", "CZ", "CSN", "ET", "ETH", "G9", "ABY", "OU", "CTN", "SK", "SAS", "AY",
+    "FIN", "OS", "AUA", "SN", "BEL", "LO", "LOT", "AZ", "ITY", "IB", "IBE", "AC", "ACA", "CX",
+    "CPA", "QF", "QFA", "EY", "ETD", "EJU", "EZS", "EZY", "W9", "W4", "WZZ", "TOM", "EXS", "BAW",
+    "RYR", "RUK",
 ];
 
 #[test]

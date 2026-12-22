@@ -22,7 +22,7 @@ Hold **BOOTSEL**, copy the UF2 onto the `RP2350` volume, or load with picotool. 
 bws run -- cargo run -p sky-pico --bin sky-pico --release --target thumbv8m.main-none-eabihf
 ```
 
-The panel stays dark when the sky is empty, cycles the nearest three aircraft every four seconds, and polls the Worker every five seconds. Press the `GP15` button for the `ALL CLEAR` / `AUTH/NET` diagnostic flash.
+The panel stays dark when the sky is empty, cycles the nearest three aircraft every four seconds, and polls the Worker every five seconds. The bottom-right amber `4s` counts down to the next page and redraws every second. Press the `GP15` button for the `ALL CLEAR` / `AUTH/NET` diagnostic flash.
 
 Typecheck without flashing:
 

@@ -33,6 +33,7 @@ Feature: Nearby aircraft glance
     When the matrix renders the payload
     Then it shows the closest aircraft first
     And it cycles the next two every four seconds
+    And the glass counts down the seconds remaining on the current page
 
   Scenario: Inbound London shows destination city and route pair
     Given a nearby flight whose destination is Gatwick

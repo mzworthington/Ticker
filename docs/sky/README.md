@@ -1,6 +1,6 @@
 # Sky Ticker docs
 
-Nearby-aircraft glance for a 64×32 matrix on either a second ELEGOO ESP32 or a Raspberry Pi Pico 2 W. The panel cycles the nearest planes and goes dark when the sky is empty.
+Nearby-aircraft glance for a 64×32 matrix on either a second ELEGOO ESP32 or a Raspberry Pi Pico 2 W. The panel cycles the nearest planes, counts down the seconds to the next page and goes dark when the sky is empty.
 
 | Quadrant | Start here |
 | --- | --- |

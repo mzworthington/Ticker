@@ -298,7 +298,7 @@ fn short_city(sighting: &AircraftSighting) -> Token {
         trimmed
     };
     let mut city = Token::from_truncated("");
-    for ch in source.chars().take(7) {
+    for ch in source.chars().take(10) {
         if city.0.push(ch).is_err() {
             break;
         }

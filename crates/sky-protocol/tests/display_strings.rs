@@ -28,3 +28,11 @@ fn ten_nm_range_drops_the_decimal_so_the_string_stays_five_glyphs() {
     let lines = display_lines(&sighting);
     assert_eq!(lines.range.as_str(), "10NM");
 }
+
+#[test]
+fn manchester_keeps_all_ten_letters_on_the_city_row() {
+    let mut sighting = AircraftSighting::example_inbound();
+    sighting.destination_name = sky_protocol::Token::from_truncated("Manchester");
+    let lines = display_lines(&sighting);
+    assert_eq!(lines.city.as_str(), "MANCHESTER");
+}

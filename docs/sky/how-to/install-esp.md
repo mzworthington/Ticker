@@ -11,7 +11,7 @@ source "$HOME/export-esp.sh"
 bws run -- cargo run -p sky-esp --config crates/sky-esp/.cargo/config-esp32.toml --release
 ```
 
-The panel stays dark when the sky is empty, cycles the nearest three aircraft every four seconds, and polls the Worker every five seconds. Hold the GPIO4 button for the `ALL CLEAR` / `AUTH/NET` diagnostic flash.
+The panel stays dark when the sky is empty, cycles the nearest three aircraft every four seconds, and polls the Worker every five seconds. The bottom-right amber `4s` counts down to the next page and redraws every second. Hold the GPIO4 button for the `ALL CLEAR` / `AUTH/NET` diagnostic flash.
 
 Typecheck without flashing:
 
