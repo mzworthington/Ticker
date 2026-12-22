@@ -1,7 +1,7 @@
 {
   "disabled": false,
   "lastTestOutcome": "pass",
-  "lastTestCommand": "cargo test -p sky-worker --test docs_route -- --exact docs_route_serves_sky_ticker_favicon",
-  "lastTestAt": "2026-12-19T16:43:58.130Z",
+  "lastTestCommand": "cargo fmt --all && cargo clippy -p sky-protocol -p sky-display -p sky-esp -p sky-pico --all-targets --all-features -- -D warnings && cargo test -p sky-protocol -p sky-display -p sky-esp -p sky-pico && cargo clippy -p sky-worker --target wasm32-unknown-unknown -- -D warnings && cargo check -p sky-pico --target thumbv8m.main-none-eabihf",
+  "lastTestAt": "2026-12-22T14:20:43.048Z",
   "codeChanged": false
 }

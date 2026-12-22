@@ -48,10 +48,9 @@ Phone/web UI, historical trails, military/emergency modes, local RTL-SDR, commer
 Cycle the nearest **3** airborne aircraft, **4 seconds** each. Go dark when none are in range.
 
 ```text
-[16x16 logo]  BA
-              A320
-TO LGW   IN LON
-  4.2NM
+[12x12 logo] BA  777     4.2NM
+GATWICK
+JFK-LGW              15K
 ```
 
 London airports: `LHR`, `LGW`, `STN`, `LTN`, `LCY`, `SEN`. Default home: Haywards Heath (`51.0056, -0.1053`). Nearby radius **10 NM**. Overhead **3 NM**. Home is Worker config.

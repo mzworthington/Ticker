@@ -19,6 +19,43 @@ fn inbound_sighting_lights_the_logo_cell_and_text_bands() {
 }
 
 #[test]
+fn inbound_spotter_paints_city_without_a_london_label() {
+    let mut payload = SkyPayload::empty_sky();
+    let _ = payload.aircraft.push(AircraftSighting::example_inbound());
+    let frame = render_sky_frame(&payload, 0);
+    let amber_lit = frame.iter().any(|row| row.contains(&Rgb8::AMBER));
+    let city_lit = frame
+        .iter()
+        .skip(16)
+        .take(7)
+        .any(|row| row.contains(&Rgb8::WHITE));
+    let altitude_lit = frame
+        .get(24)
+        .is_some_and(|row| row.iter().skip(52).any(|pixel| *pixel == Rgb8::CYAN));
+    assert!(!amber_lit);
+    assert!(city_lit);
+    assert!(altitude_lit);
+}
+
+#[test]
+fn inbound_logo_keeps_the_same_inset_from_the_top_and_left() {
+    let mut payload = SkyPayload::empty_sky();
+    let _ = payload.aircraft.push(AircraftSighting::example_inbound());
+    let frame = render_sky_frame(&payload, 0);
+    let mut min_x = usize::MAX;
+    let mut min_y = usize::MAX;
+    for (y, row) in frame.iter().enumerate().take(16) {
+        for (x, pixel) in row.iter().enumerate().take(16) {
+            if *pixel != Rgb8::BLACK {
+                min_x = min_x.min(x);
+                min_y = min_y.min(y);
+            }
+        }
+    }
+    assert_eq!(min_x, min_y);
+}
+
+#[test]
 fn inbound_range_keeps_the_final_m_on_the_panel() {
     let mut payload = SkyPayload::empty_sky();
     let _ = payload.aircraft.push(AircraftSighting::example_inbound());

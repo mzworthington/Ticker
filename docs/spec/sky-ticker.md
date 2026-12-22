@@ -34,23 +34,23 @@ Feature: Nearby aircraft glance
     Then it shows the closest aircraft first
     And it cycles the next two every four seconds
 
-  Scenario: Inbound London shows destination and direction
+  Scenario: Inbound London shows destination city and route pair
     Given a nearby flight whose destination is Gatwick
     When the Worker builds the sighting
     Then london is inbound
-    And the matrix shows the destination IATA and IN LON
+    And the matrix shows GATWICK and the origin-destination pair
 
   Scenario: Outbound London
     Given a nearby flight whose origin is Heathrow
     When the Worker builds the sighting
     Then london is outbound
-    And the matrix shows OUT LON
+    And the matrix shows the destination city and origin-destination pair
 
   Scenario: Overflight
     Given a nearby flight from Dublin to Amsterdam
     When the Worker builds the sighting
     Then london is overflight
-    And the matrix shows OVER
+    And the matrix shows the destination city and origin-destination pair
 
   Scenario: Ground traffic is ignored
     Given an aircraft on the ground inside the radius

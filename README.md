@@ -20,12 +20,12 @@ The Worker reads Rail Data Marketplace departures and Open-Meteo. The fixture po
 
 ## <img src="./docs/assets/sky-logo.svg" alt="" width="28" height="28" valign="middle" /> Sky Ticker
 
-The nearby-aircraft glance. When the sky over the house is empty the panel stays black. When airborne aircraft are inside the nearby radius it cycles the nearest three, four seconds each, and paints airline, type, route, London direction and range.
+The nearby-aircraft glance. When the sky over the house is empty the panel stays black. When airborne aircraft are inside the nearby radius it cycles the nearest three, four seconds each, and paints airline, type, destination city, route pair, range and altitude.
 
 ![Sky Ticker mockups: empty sky, inbound, outbound, overflight, unknown logo, NO DATA, ALL CLEAR and AUTH/NET](./docs/assets/sky-matrix-mockups.svg)
 
 - Empty sky: dark glass
-- Sighting: 16×16 airline mark, type, `TO LGW IN` style route, amber `IN LON` / `OUT LON` / `OVER`, range such as `4.2NM`
+- Sighting: 12×12 airline mark, short type, city such as `GATWICK`, pair such as `JFK-LGW`, range `4.2NM`, altitude `15K`
 - Feed down: crimson `NO DATA`
 - Button: amber `ALL CLEAR` after a good poll, crimson `AUTH/NET` otherwise
 

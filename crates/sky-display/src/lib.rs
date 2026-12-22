@@ -3,7 +3,7 @@
 mod logos;
 
 use matrix_display::{glyph_5x7, FrameBuffer, Rgb8, FRAME_HEIGHT, FRAME_WIDTH};
-use sky_protocol::{cycle_index, display_lines, london_label, SkyPayload};
+use sky_protocol::{cycle_index, display_lines, SkyPayload};
 
 use logos::{logo_sprite, LOGO_SIZE};
 
@@ -52,7 +52,8 @@ pub fn render_sky_frame(payload: &SkyPayload, elapsed_secs: u32) -> FrameBuffer 
     };
     paint_logo(&mut frame, sighting.logo_id.as_str());
     let lines = display_lines(sighting);
-    draw_text(&mut frame, lines.airline.as_str(), 18, 1, Rgb8::WHITE);
+    let text_x = LOGO_SIZE.saturating_add(2);
+    draw_text(&mut frame, lines.airline.as_str(), text_x, 1, Rgb8::WHITE);
     draw_text(
         &mut frame,
         lines.range.as_str(),
@@ -60,14 +61,21 @@ pub fn render_sky_frame(payload: &SkyPayload, elapsed_secs: u32) -> FrameBuffer 
         1,
         Rgb8::WHITE,
     );
-    draw_text(&mut frame, lines.aircraft_type.as_str(), 18, 9, Rgb8::CYAN);
-    draw_text(&mut frame, lines.route.as_str(), 1, 18, Rgb8::WHITE);
     draw_text(
         &mut frame,
-        london_label(sighting.london),
-        1,
-        25,
-        Rgb8::AMBER,
+        lines.aircraft_type.as_str(),
+        text_x,
+        9,
+        Rgb8::CYAN,
+    );
+    draw_text(&mut frame, lines.city.as_str(), 1, 16, Rgb8::WHITE);
+    draw_text(&mut frame, lines.route.as_str(), 1, 24, Rgb8::WHITE);
+    draw_text(
+        &mut frame,
+        lines.altitude.as_str(),
+        right_aligned_origin(lines.altitude.as_str()),
+        24,
+        Rgb8::CYAN,
     );
     frame
 }

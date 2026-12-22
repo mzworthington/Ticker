@@ -212,8 +212,10 @@ impl SkyPayload {
 pub struct DisplayLines {
     pub airline: Token,
     pub aircraft_type: Token,
+    pub city: Token,
     pub route: Token,
     pub range: Token,
+    pub altitude: Token,
 }
 
 #[must_use]
@@ -223,32 +225,85 @@ pub fn display_lines(sighting: &AircraftSighting) -> DisplayLines {
     } else {
         sighting.airline_iata.clone()
     };
+    let origin = if sighting.origin_iata.as_str().is_empty() {
+        "UNK"
+    } else {
+        sighting.origin_iata.as_str()
+    };
     let dest = if sighting.destination_iata.as_str().is_empty() {
         "UNK"
     } else {
         sighting.destination_iata.as_str()
     };
-    let dir = match sighting.london {
-        LondonDirection::Inbound => "IN",
-        LondonDirection::Outbound => "OUT",
-        LondonDirection::Overflight => "OVER",
-        LondonDirection::Internal => "LON",
-        LondonDirection::Unknown => "UNK",
-    };
     let mut route = Token::from_truncated("");
-    let _ = write!(route.0, "TO {dest} {dir}");
+    let _ = write!(route.0, "{origin}-{dest}");
     let mut range = Token::from_truncated("");
     if sighting.distance_nm >= 9.95 {
         let _ = write!(range.0, "{:.0}NM", sighting.distance_nm);
     } else {
         let _ = write!(range.0, "{:.1}NM", sighting.distance_nm);
     }
+    let mut altitude = Token::from_truncated("");
+    let thousands = if sighting.altitude_ft <= 0 {
+        0
+    } else {
+        sighting.altitude_ft.saturating_add(500) / 1000
+    };
+    let _ = write!(altitude.0, "{thousands}K");
     DisplayLines {
         airline,
-        aircraft_type: sighting.type_icao.clone(),
+        aircraft_type: short_type(sighting.type_icao.as_str()),
+        city: short_city(sighting),
         route,
         range,
+        altitude,
     }
+}
+
+fn short_type(type_icao: &str) -> Token {
+    let mapped = match type_icao {
+        "B772" | "B773" | "B77L" | "B77W" => "777",
+        "B788" | "B789" | "B78X" => "787",
+        "A388" => "380",
+        other => other,
+    };
+    if mapped.len() == 4 {
+        let mut chars = mapped.chars();
+        if chars.next().is_some_and(|ch| ch.is_ascii_alphabetic()) {
+            return Token::from_truncated(chars.as_str());
+        }
+    }
+    Token::from_truncated(mapped)
+}
+
+fn short_city(sighting: &AircraftSighting) -> Token {
+    let mut letters = Token::from_truncated("");
+    for ch in sighting.destination_name.as_str().chars() {
+        if ch.is_ascii_alphabetic() {
+            let upper = ch.to_ascii_uppercase();
+            if letters.0.push(upper).is_err() {
+                break;
+            }
+        }
+    }
+    let raw = letters.as_str();
+    let trimmed = raw.strip_prefix("LONDON").unwrap_or(raw);
+    let source = if trimmed.is_empty() {
+        if sighting.destination_iata.as_str().is_empty() {
+            "UNK"
+        } else {
+            sighting.destination_iata.as_str()
+        }
+    } else {
+        trimmed
+    };
+    let mut city = Token::from_truncated("");
+    for ch in source.chars().take(7) {
+        if city.0.push(ch).is_err() {
+            break;
+        }
+    }
+    city
 }
 
 #[must_use]
